@@ -33,12 +33,12 @@ describe("createCspValues", () => {
         expect(createCspValues()).toEqual([
             "default-src 'none'",
             "manifest-src 'self'",
-            "img-src 'self' data: https://www.google.lk https://www.googletagmanager.com",
+            "img-src 'self' data: https://www.google.lk https://www.googletagmanager.com https://*.google-analytics.com",
             "style-src 'unsafe-inline'",
             "style-src-elem 'self' 'unsafe-inline'",
             "font-src 'self'",
             "script-src 'self' https://www.googletagmanager.com http://www.googletagmanager.com 'unsafe-inline'",
-            "connect-src 'self' https://www.google-analytics.com",
+            "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
         ]);
     });
 
@@ -47,7 +47,7 @@ describe("createCspValues", () => {
             "https://key@o1.ingest.us.sentry.io/2";
 
         expect(createCspValues()).toContain(
-            "connect-src 'self' https://www.google-analytics.com https://o1.ingest.us.sentry.io",
+            "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://o1.ingest.us.sentry.io",
         );
     });
 

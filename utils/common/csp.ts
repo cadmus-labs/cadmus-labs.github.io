@@ -22,6 +22,7 @@ export const createCspValues = (): string[] => {
             "data:",
             "https://www.google.lk",
             "https://www.googletagmanager.com",
+            "https://*.google-analytics.com",
         ],
         "style-src": ["'unsafe-inline'"],
         "style-src-elem": ["'self'", "'unsafe-inline'"],
@@ -34,7 +35,9 @@ export const createCspValues = (): string[] => {
         ],
         "connect-src": [
             "'self'",
-            "https://www.google-analytics.com",
+            "https://*.google-analytics.com",
+            "https://*.analytics.google.com",
+            "https://*.googletagmanager.com",
             ...(sentryDsn ? [`https://${new URL(sentryDsn).host}`] : []),
         ],
     };

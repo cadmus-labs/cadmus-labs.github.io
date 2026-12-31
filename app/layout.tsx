@@ -31,7 +31,7 @@ import {
 } from "@/constants/metadata";
 import { createCspValues } from "@/utils/common/csp";
 
-const GA_TRACKING_ID = "GTM-WGFR7MN";
+const GTM_CONTAINER_ID = "GTM-TKB9RHTQ";
 const GOOGLE_SITE_VERIFICATION = "M8dg6gzVYU0noXFvsPOqknm_WjREFeNE212YeUk0g30";
 const YANDEX_VERIFICATION = "e69c5a3df2c9a0e8";
 
@@ -166,11 +166,6 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
 
                 {/* Google Tag Manager */}
                 <Script
-                    async
-                    defer
-                    src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-                />
-                <Script
                     id="google-tag-manager"
                     dangerouslySetInnerHTML={{
                         __html: `
@@ -178,19 +173,22 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                         function gtag() {
                             dataLayer.push(arguments);
                         }
-                        gtag("js", new Date());
-                        gtag("config", "${GA_TRACKING_ID}", {
-                            page_path: window.location.pathname,
+                        dataLayer.push({
+                            "gtm.start": Date.now(),
+                            event: "gtm.js",
                         });
                     `,
                     }}
+                />
+                <Script
+                    src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
                 />
             </head>
             <body>
                 {/* Google Tag Manager (noscript) */}
                 <noscript>
                     <iframe
-                        src={`https://www.googletagmanager.com/ns.html?id=${GA_TRACKING_ID}`}
+                        src={`https://www.googletagmanager.com/ns.html?id=${GTM_CONTAINER_ID}`}
                         height="0"
                         width="0"
                         style={{
