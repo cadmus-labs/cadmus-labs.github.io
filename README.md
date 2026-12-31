@@ -7,7 +7,7 @@
 ## Development
 
 Install [pnpm](https://pnpm.io/installation), then run `pnpm install`. It also
-installs the right Node.js version.
+installs the right Node.js version and the Git hooks.
 
 | Command                          | What it does                              |
 | -------------------------------- | ----------------------------------------- |

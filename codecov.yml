@@ -1,0 +1,16 @@
+coverage:
+    status:
+        project:
+            default: false
+            unit-tests:
+                flags:
+                    - unit-tests
+            component-tests:
+                flags:
+                    - component-tests
+
+flags:
+    unit-tests:
+        carryforward: false
+    component-tests:
+        carryforward: false

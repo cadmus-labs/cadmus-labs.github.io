@@ -1,0 +1,7 @@
+# Replaces the Trivy settings of super-linter, which then reports findings without
+# failing. The Vulnerability Analysis job blocks high and critical ones.
+scan:
+    skip-dirs:
+        - node_modules
+        - out
+        - .next
