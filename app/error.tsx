@@ -14,23 +14,32 @@
  */
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import type React from "react";
+import { useEffect } from "react";
 
 import { Button } from "@/shadcn/ui";
 
 interface ErrorProps {
+    error: Error;
     reset: () => void;
 }
 
-const Error = ({ reset }: ErrorProps): React.ReactElement => (
-    <div className="flex min-h-[70vh] items-center justify-center">
-        <div role="alert" className="text-center">
-            <p className="my-4">Something went wrong</p>
-            <Button variant="ghost" className="uppercase" onClick={reset}>
-                Try Again
-            </Button>
-        </div>
-    </div>
-);
+const ErrorPage = ({ error, reset }: ErrorProps): React.ReactElement => {
+    useEffect(() => {
+        Sentry.captureException(error);
+    }, [error]);
 
-export default Error;
+    return (
+        <div className="flex min-h-[70vh] items-center justify-center">
+            <div role="alert" className="text-center">
+                <p className="my-4">Something went wrong</p>
+                <Button variant="ghost" className="uppercase" onClick={reset}>
+                    Try Again
+                </Button>
+            </div>
+        </div>
+    );
+};
+
+export default ErrorPage;

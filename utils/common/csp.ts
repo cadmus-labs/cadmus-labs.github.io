@@ -13,6 +13,7 @@
  * © 2026 Cadmus Labs. All rights reserved.
  */
 export const createCspValues = (): string[] => {
+    const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
     const cspValues = {
         "default-src": ["'none'"],
         "manifest-src": ["'self'"],
@@ -31,7 +32,11 @@ export const createCspValues = (): string[] => {
             "http://www.googletagmanager.com",
             "'unsafe-inline'",
         ],
-        "connect-src": ["'self'", "https://www.google-analytics.com"],
+        "connect-src": [
+            "'self'",
+            "https://www.google-analytics.com",
+            ...(sentryDsn ? [`https://${new URL(sentryDsn).host}`] : []),
+        ],
     };
 
     if (

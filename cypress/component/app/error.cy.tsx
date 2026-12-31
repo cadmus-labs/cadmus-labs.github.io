@@ -17,7 +17,7 @@ import ErrorPage from "@/app/error";
 describe("Error page", () => {
     it("lets the user retry", () => {
         const reset = cy.stub().as("reset");
-        cy.mount(<ErrorPage reset={reset} />);
+        cy.mount(<ErrorPage error={new Error("Test Error")} reset={reset} />);
 
         cy.findByRole("alert").should("contain.text", "Something went wrong");
         cy.findByRole("button", { name: /try again/i }).click();

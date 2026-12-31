@@ -22,6 +22,7 @@ describe("createCspValues", () => {
     beforeEach(() => {
         process.env = { ...ORIGINAL_ENV, NODE_ENV: "production" };
         delete process.env.BUILD_TYPE;
+        delete process.env.NEXT_PUBLIC_SENTRY_DSN;
     });
 
     afterEach(() => {
@@ -39,6 +40,15 @@ describe("createCspValues", () => {
             "script-src 'self' https://www.googletagmanager.com http://www.googletagmanager.com 'unsafe-inline'",
             "connect-src 'self' https://www.google-analytics.com",
         ]);
+    });
+
+    it("allows reporting to Sentry only when it is configured", () => {
+        process.env.NEXT_PUBLIC_SENTRY_DSN =
+            "https://key@o1.ingest.us.sentry.io/2";
+
+        expect(createCspValues()).toContain(
+            "connect-src 'self' https://www.google-analytics.com https://o1.ingest.us.sentry.io",
+        );
     });
 
     it("only loosens the script policy in a test build", () => {
