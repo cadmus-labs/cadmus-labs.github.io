@@ -143,8 +143,6 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                     content={csps.join("; ")}
                 />
 
-                <link rel="preconnect" href="https://cadmus-labs.imgix.net" />
-
                 <Script
                     id="json-for-linking-data"
                     type="application/ld+json"

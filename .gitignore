@@ -21,6 +21,10 @@ coverage
 cypress/videos/**
 cypress/screenshots/**
 
+# Next Image Export Optimizer
+public/optimized-images
+public/images/next-image-export-optimizer-hashes.json
+
 # Misc
 .DS_Store
 *.pem

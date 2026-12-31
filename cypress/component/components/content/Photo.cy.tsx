@@ -15,10 +15,8 @@
 import Photo from "@/components/content/Photo";
 
 const photo = {
-    src: "/test-photo/photo.png",
+    src: { src: "/test-photo/photo.png", width: 167, height: 293 },
     alt: "Test Photo Alt",
-    width: 167,
-    height: 293,
 };
 
 describe("Photo", () => {

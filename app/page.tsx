@@ -12,9 +12,10 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import Image from "next/image";
+import Image from "next-image-export-optimizer";
 import type React from "react";
 
+import empowerWithSolutionsImage from "@/assets/empower-with-solutions.svg";
 import { Link } from "@/components/content";
 import { cn } from "@/shadcn/lib/cn";
 import { buttonVariants } from "@/shadcn/ui";
@@ -23,9 +24,10 @@ const Home = (): React.ReactElement => (
     <div className="grid h-[calc(70vh-3.5rem)] grid-rows-2 md:grid-cols-2 md:grid-rows-1">
         <div className="relative">
             <Image
-                src="/assets/empower-with-solutions.svg"
+                src={empowerWithSolutionsImage}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 alt="Empower with Solutions"
                 className="object-contain"
             />

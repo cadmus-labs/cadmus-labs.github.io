@@ -5,6 +5,7 @@
         "strictNullChecks": true,
         "paths": {
             "@/app/*": ["./app/*"],
+            "@/assets/*": ["./assets/*"],
             "@/components/*": ["./components/*"],
             "@/constants/*": ["./constants/*"],
             "@/hooks/*": ["./hooks/*"],

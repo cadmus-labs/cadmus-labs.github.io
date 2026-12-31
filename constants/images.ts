@@ -12,19 +12,18 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
+import type { StaticImageData } from "next/image";
+
+import analyzePhotoImage from "@/assets/analyze-photo.svg";
+
 export interface ImageAsset {
-    src: string;
+    src: StaticImageData;
     alt: string;
-    width: number;
-    height: number;
-    blurDataURL?: string;
 }
 
 export const Photos = {
     AnalyzePhoto: {
-        src: "/assets/analyze-photo.svg",
+        src: analyzePhotoImage,
         alt: "Analyze Photo",
-        width: 5000,
-        height: 5000,
     },
 } satisfies Record<string, ImageAsset>;

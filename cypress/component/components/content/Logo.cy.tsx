@@ -16,13 +16,9 @@ import Logo from "@/components/content/Logo";
 import type { LogoAsset } from "@/constants/logos";
 
 const logo: LogoAsset = {
-    src: {
-        light: "/test-logo/light.png",
-        dark: "/test-logo/dark.png",
-    },
+    srcLight: { src: "/test-logo/light.png", width: 280, height: 80 },
+    srcDark: { src: "/test-logo/dark.png", width: 280, height: 80 },
     alt: "Test Logo Alt",
-    width: 142,
-    height: 251,
 };
 
 describe("Logo", () => {

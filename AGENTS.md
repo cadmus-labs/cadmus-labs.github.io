@@ -30,6 +30,8 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
 - `shadcn/`: output of the shadcn CLI.
 - `constants/routes.ts`: the pages in the breadcrumbs, the sitemap and the E2E
   tests. Add new pages here.
+- `assets/`: images that code imports. `public/assets/` holds only files that
+  need a fixed URL, such as the logo in the structured data.
 
 ## Styling
 
@@ -41,6 +43,9 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
 ## Gotchas
 
 - **Webpack:** `next-pwa` needs it, so `dev` and `build` pass `--webpack`.
+- **Images:** import `Image` from `next-image-export-optimizer`, not
+  `next/image`. The optimized files are created after `next build`, so they
+  exist only in a full `pnpm run build`.
 - **Content security policy:** it is a `<meta>` tag built in
   `utils/common/csp.ts`. A new external host must be added there.
 - **Unknown URLs:** `app/404/page.tsx` sends them to the home page.
