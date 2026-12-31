@@ -3,27 +3,38 @@
         "noImplicitAny": true,
         "noImplicitThis": true,
         "strictNullChecks": true,
-        "baseUrl": ".",
         "paths": {
-            "@/components/*": ["components/*"],
-            "@/constants/*": ["constants/*"],
-            "@/styles/*": ["styles/*"]
+            "@/app/*": ["./app/*"],
+            "@/components/*": ["./components/*"],
+            "@/constants/*": ["./constants/*"],
+            "@/hooks/*": ["./hooks/*"],
+            "@/shadcn/*": ["./shadcn/*"],
+            "@/utils/*": ["./utils/*"],
+            "@/cypress/*": ["./cypress/*"]
         },
-        "target": "es5",
-        "lib": ["dom", "dom.iterable", "esnext"],
+        "target": "ES2022",
+        "lib": ["ES2022", "dom", "dom.iterable", "esnext"],
+        "types": ["cypress", "@testing-library/cypress"],
         "allowJs": true,
         "skipLibCheck": true,
+        "esModuleInterop": true,
         "allowSyntheticDefaultImports": true,
         "strict": true,
         "forceConsistentCasingInFileNames": true,
         "noFallthroughCasesInSwitch": true,
-        "noEmit": true,
-        "esModuleInterop": true,
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "exactOptionalPropertyTypes": true,
+        "noUncheckedIndexedAccess": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
         "resolveJsonModule": true,
         "isolatedModules": true,
-        "jsx": "preserve",
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "jsx": "react-jsx",
         "incremental": true,
         "plugins": [
             {
@@ -31,6 +42,12 @@
             }
         ]
     },
-    "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-    "exclude": ["node_modules"]
+    "include": [
+        "next-env.d.ts",
+        "**/*.ts",
+        "**/*.tsx",
+        ".next/types/**/*.ts",
+        ".next/dev/types/**/*.ts"
+    ],
+    "exclude": ["node_modules", "cypress"]
 }

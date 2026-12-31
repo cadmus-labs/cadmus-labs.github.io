@@ -12,34 +12,19 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { type MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-import { Routes, type Route } from "@/constants/routes";
+import { WEBSITE_PUBLIC_URL } from "@/constants/metadata";
+import { getRoutePaths, Routes } from "@/constants/routes";
 
-const buildSitemapUrls = (currentRoutes: Record<string, Route>): string[] => {
-    let urls: string[] = [];
-    Object.values(currentRoutes).forEach((route) => {
-        urls.push(route.path);
-        if (route.subRoutes !== undefined) {
-            urls = urls.concat(buildSitemapUrls(route.subRoutes));
-        }
-    });
-    return urls;
-};
-
-const PUBLIC_URL =
-    process.env.PUBLIC_URL === undefined
-        ? "https://cadmus-labs.github.io"
-        : process.env.PUBLIC_URL.endsWith("/")
-        ? process.env.PUBLIC_URL.substring(0, process.env.PUBLIC_URL.length - 1)
-        : process.env.PUBLIC_URL;
 const time = new Date();
 
 const sitemap = (): MetadataRoute.Sitemap =>
-    ["/"].concat(buildSitemapUrls(Routes)).map((url) => ({
-        url: `${PUBLIC_URL}${url}`,
+    ["/", ...getRoutePaths(Routes)].map((path) => ({
+        url: `${WEBSITE_PUBLIC_URL}${path}`,
         lastModified: time,
         changeFrequency: "daily",
     }));
 
 export default sitemap;
+export const dynamic = "force-static";

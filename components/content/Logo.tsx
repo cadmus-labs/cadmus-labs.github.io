@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,8 +12,8 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Box, useTheme } from "@mui/material";
 import Image from "next/image";
+import type React from "react";
 
 import type { LogoAsset } from "@/constants/logos";
 
@@ -23,23 +22,25 @@ interface LogoProps {
     height?: string;
 }
 
-const Logo = ({ logo, height }: LogoProps): React.ReactElement => {
-    const theme = useTheme();
-    const src = logo.src[theme.palette.mode];
-    return (
-        <Box sx={{ position: "relative", height: height ?? "3em", my: 1 }}>
-            <Image
-                alt={logo.alt}
-                src={src}
-                fill
-                sizes="100vw"
-                style={{
-                    objectFit: "scale-down",
-                    objectPosition: "left top",
-                }}
-            />
-        </Box>
-    );
-};
+const Logo = ({ logo, height = "3em" }: LogoProps): React.ReactElement => (
+    <div className="relative my-2" style={{ height }}>
+        <Image
+            data-testid="logo-light"
+            alt={logo.alt}
+            src={logo.src.light}
+            fill
+            sizes="100vw"
+            className="object-scale-down object-left-top dark:hidden"
+        />
+        <Image
+            data-testid="logo-dark"
+            alt={logo.alt}
+            src={logo.src.dark}
+            fill
+            sizes="100vw"
+            className="hidden object-scale-down object-left-top dark:block"
+        />
+    </div>
+);
 
 export default Logo;

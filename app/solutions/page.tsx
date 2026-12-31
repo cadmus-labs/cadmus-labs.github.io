@@ -12,80 +12,59 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
+import type { Route } from "next";
+import Image from "next/image";
+import type React from "react";
 
-import {
-    Card,
-    CardActionArea,
-    CardContent,
-    CardMedia,
-    Grid,
-    Typography,
-} from "@mui/material";
-import Link from "next/link";
-import React from "react";
+import { Link } from "@/components/content";
+import { Logos, type LogoAsset } from "@/constants/logos";
+import { Card, CardContent, CardDescription, CardTitle } from "@/shadcn/ui";
 
 interface Solution {
     name: string;
     description: string;
-    logoUrl: string;
-    url: string;
+    logo: LogoAsset;
+    path: Route;
 }
 
-const Solutions = (): React.ReactElement => {
-    const solutions: Solution[] = [
-        {
-            name: "Website Oracle",
-            description:
-                "Versatile Website Analysis API capable of comprehensively analyzing and handling various aspects related to websites.",
-            logoUrl: "/assets/website-oracle-logo.jpg",
-            url: "website-oracle",
-        },
-    ];
-    return (
-        <React.Fragment>
-            <Typography variant="h5" component="h1">
-                Solutions
-            </Typography>
-            <Grid
-                container
-                direction="row"
-                justifyContent="flex-start"
-                alignItems="stretch"
-                sx={{ pt: 1 }}
-            >
-                {solutions.map((solution) => (
-                    <Grid key={solution.name} item xs={12} md={3}>
-                        <Card sx={{ maxWidth: 345 }}>
-                            <Link href={`/solutions/${solution.url}`}>
-                                <CardActionArea>
-                                    <CardMedia
-                                        component="img"
-                                        image={solution.logoUrl}
-                                        alt="green iguana"
-                                    />
-                                    <CardContent>
-                                        <Typography
-                                            gutterBottom
-                                            variant="h6"
-                                            component="div"
-                                        >
-                                            {solution.name}
-                                        </Typography>
-                                        <Typography
-                                            variant="body2"
-                                            color="text.secondary"
-                                        >
-                                            {solution.description}
-                                        </Typography>
-                                    </CardContent>
-                                </CardActionArea>
-                            </Link>
-                        </Card>
-                    </Grid>
-                ))}
-            </Grid>
-        </React.Fragment>
-    );
-};
+const solutions: Solution[] = [
+    {
+        name: "Website Oracle",
+        description:
+            "Versatile Website Analysis API capable of comprehensively analyzing and handling various aspects related to websites.",
+        logo: Logos.websiteOracle,
+        path: "/solutions/website-oracle",
+    },
+];
+
+const Solutions = (): React.ReactElement => (
+    <>
+        <h1 className="text-2xl tracking-normal">Solutions</h1>
+        <div className="grid pt-2 md:grid-cols-4">
+            {solutions.map((solution) => (
+                <Link key={solution.name} href={solution.path}>
+                    <Card className="max-w-86.25 gap-0 rounded-lg py-0 text-base shadow-md ring-0 transition-shadow hover:shadow-lg">
+                        <Image
+                            src={solution.logo.src.light}
+                            alt={solution.logo.alt}
+                            width={solution.logo.width}
+                            height={solution.logo.height}
+                            sizes="345px"
+                            className="h-auto w-full"
+                        />
+                        <CardContent className="p-4">
+                            <CardTitle className="mb-[0.35em] text-xl leading-8 tracking-[0.0075em] text-link">
+                                {solution.name}
+                            </CardTitle>
+                            <CardDescription>
+                                {solution.description}
+                            </CardDescription>
+                        </CardContent>
+                    </Card>
+                </Link>
+            ))}
+        </div>
+    </>
+);
 
 export default Solutions;

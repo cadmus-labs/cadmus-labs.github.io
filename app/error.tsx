@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,29 +12,25 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Button, Typography, type Theme, Container, Box } from "@mui/material";
+"use client";
+
+import type React from "react";
+
+import { Button } from "@/shadcn/ui";
 
 interface ErrorProps {
     reset: () => void;
 }
 
 const Error = ({ reset }: ErrorProps): React.ReactElement => (
-    <Container
-        sx={{
-            height: (theme: Theme) =>
-                `calc(100vh - ${theme.spacing(15)} - ${
-                    theme.typography.fontSize
-                }px - ${theme.mixins.toolbar.minHeight ?? 0}px)`,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-        }}
-    >
-        <Box sx={{ textAlign: "center" }}>
-            <Typography sx={{ my: 2 }}>Something went wrong</Typography>
-            <Button onClick={reset}>Try Again</Button>
-        </Box>
-    </Container>
+    <div className="flex min-h-[70vh] items-center justify-center">
+        <div role="alert" className="text-center">
+            <p className="my-4">Something went wrong</p>
+            <Button variant="ghost" className="uppercase" onClick={reset}>
+                Try Again
+            </Button>
+        </div>
+    </div>
 );
 
 export default Error;

@@ -12,15 +12,17 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import nextPwa from "next-pwa";
 import NextBundleAnalyzer from "@next/bundle-analyzer";
+import nextPwa from "next-pwa";
 
 const withBundleAnalyzer = NextBundleAnalyzer({
     enabled: process.env.ANALYZE === "true",
 });
 
 const withPWA = nextPwa({
-    disable: process.env.NODE_ENV === "development",
+    disable:
+        process.env.NODE_ENV === "development" ||
+        process.env.BUILD_TYPE === "test",
     dest: "public",
     register: true,
 });
@@ -28,24 +30,11 @@ const withPWA = nextPwa({
 export default withBundleAnalyzer(
     withPWA({
         output: "export",
-        pageExtensions: ["ts", "tsx", "js", "jsx", "md", "mdx"],
-        eslint: {
-            ignoreDuringBuilds: process.env["BUILD_TYPE"] == "test",
-        },
-        modularizeImports: {
-            "@mui/icons-material": {
-                transform: "@mui/icons-material/{{member}}",
-            },
-        },
         images: {
             loader: "custom",
             loaderFile: "./nextImageLoader.js",
         },
-        experimental: {
-            webpackBuildWorker: true,
-        },
         productionBrowserSourceMaps: true,
         reactStrictMode: true,
-        swcMinify: true,
     }),
 );

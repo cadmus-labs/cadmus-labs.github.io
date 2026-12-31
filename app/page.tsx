@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,84 +12,37 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import {
-    Box,
-    Button,
-    Container,
-    Grid,
-    type Theme,
-    Typography,
-} from "@mui/material";
 import Image from "next/image";
-import Link from "next/link";
+import type React from "react";
+
+import { Link } from "@/components/content";
+import { cn } from "@/shadcn/lib/cn";
+import { buttonVariants } from "@/shadcn/ui";
 
 const Home = (): React.ReactElement => (
-    <Grid
-        container
-        direction="row"
-        justifyContent="space-evenly"
-        alignItems="stretch"
-        sx={{
-            height: (theme: Theme) =>
-                `calc(70vh - ${theme.mixins.toolbar.minHeight ?? 0}px)`,
-        }}
-    >
-        <Grid
-            item
-            xs={12}
-            md={6}
-            justifyContent="space-evenly"
-            alignItems="stretch"
-        >
-            <Container
-                sx={{
-                    position: "relative",
-                    height: "100%",
-                }}
+    <div className="grid h-[calc(70vh-3.5rem)] grid-rows-2 md:grid-cols-2 md:grid-rows-1">
+        <div className="relative">
+            <Image
+                src="/assets/empower-with-solutions.svg"
+                fill
+                priority
+                alt="Empower with Solutions"
+                className="object-contain"
+            />
+        </div>
+        <div className="flex flex-col items-start justify-center gap-8 p-4">
+            <p>Empowering You through Intelligent Software Solutions</p>
+            <Link
+                href="/solutions"
+                className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "px-4 tracking-[0.0286em] uppercase shadow-md",
+                )}
             >
-                <Image
-                    src="/assets/empower-with-solutions.svg"
-                    fill={true}
-                    alt="Empower with Solutions"
-                    style={{ objectFit: "contain" }}
-                />
-            </Container>
-        </Grid>
-        <Grid
-            container
-            item
-            direction={"column"}
-            xs={12}
-            md={6}
-            justifyContent="space-evenly"
-            alignItems="stretch"
-        >
-            <Grid item xs={6} sx={{ position: "relative" }}>
-                <Typography
-                    sx={{
-                        position: "absolute",
-                        bottom: "1em",
-                        left: "1em",
-                    }}
-                >
-                    Empowering You through Intelligent Software Solutions
-                </Typography>
-            </Grid>
-            <Grid item xs={6} sx={{ position: "relative" }}>
-                <Box
-                    sx={{
-                        position: "absolute",
-                        top: "1em",
-                        left: "1em",
-                    }}
-                >
-                    <Link href="/solutions" passHref>
-                        <Button variant="contained">View Solutions</Button>
-                    </Link>
-                </Box>
-            </Grid>
-        </Grid>
-    </Grid>
+                View Solutions
+            </Link>
+        </div>
+    </div>
 );
 
 export default Home;

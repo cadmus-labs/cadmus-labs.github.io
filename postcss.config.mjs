@@ -10,8 +10,13 @@
  *
  * Website: https://cadmus-labs.github.io
  *
- * © 2023 Cadmus Labs. All rights reserved.
+ * © 2026 Cadmus Labs. All rights reserved.
  */
-import WebsiteThemeProvider, { useWebsiteTheme } from "./WebsiteThemeProvider";
 
-export { WebsiteThemeProvider, useWebsiteTheme };
+const postConf = {
+    plugins: {
+        "@tailwindcss/postcss": {},
+    },
+};
+
+export default postConf;

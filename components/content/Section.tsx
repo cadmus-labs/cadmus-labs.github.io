@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,12 +12,15 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Box, styled } from "@mui/material";
+import type React from "react";
 
-const Section = styled(Box)(() => ({
-    margin: 0,
-    paddingTop: 5,
-    clear: "both",
-}));
+import { cn } from "@/shadcn/lib/cn";
+
+const Section = ({
+    className,
+    ...props
+}: React.ComponentProps<"div">): React.ReactElement => (
+    <div className={cn("clear-both pt-1.25", className)} {...props} />
+);
 
 export default Section;

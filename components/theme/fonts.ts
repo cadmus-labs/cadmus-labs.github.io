@@ -10,14 +10,15 @@
  *
  * Website: https://cadmus-labs.github.io
  *
- * © 2023 Cadmus Labs. All rights reserved.
+ * © 2026 Cadmus Labs. All rights reserved.
  */
-import { render, screen } from "@testing-library/react";
+import { Roboto } from "next/font/google";
 
-import Paragraph from "./Paragraph";
-
-test("renders paragraph with correct children", async () => {
-    render(<Paragraph>Test Paragraph written for Cadmus Labs</Paragraph>);
-
-    await screen.findByText("Test Paragraph written for Cadmus Labs");
+const defaultFont = Roboto({
+    weight: ["400", "500"],
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--font-default",
 });
+
+export default defaultFont;

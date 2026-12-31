@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,12 +12,29 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { useReportWebVitals } from "next/web-vitals";
-import React from "react";
+"use client";
 
-const WebVitals = (): React.ReactElement => {
-    useReportWebVitals((metric) => {
-        (window as any).gtag("event", metric.name, {
+import { useReportWebVitals } from "next/web-vitals";
+import type React from "react";
+
+// Next's `Metric` type points at a module that ships no declarations.
+interface WebVitalMetric {
+    name: string;
+    value: number;
+    id: string;
+}
+
+interface GtagWindow {
+    gtag?: (
+        command: "event",
+        name: string,
+        params: Record<string, unknown>,
+    ) => void;
+}
+
+const WebVitals = (): React.ReactElement | null => {
+    useReportWebVitals((metric: WebVitalMetric) => {
+        (window as unknown as GtagWindow).gtag?.("event", metric.name, {
             value: Math.round(
                 metric.name === "CLS" ? metric.value * 1000 : metric.value,
             ),
@@ -26,7 +42,7 @@ const WebVitals = (): React.ReactElement => {
             non_interaction: true,
         });
     });
-    return <React.Fragment />;
+    return null;
 };
 
 export default WebVitals;

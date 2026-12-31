@@ -12,13 +12,14 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { type MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+
+import { FULL_NAME, MAIN_DESCRIPTION } from "@/constants/metadata";
 
 const manifest = (): MetadataRoute.Manifest => ({
-    name: "Cadmus Labs",
-    short_name: "Cadmus Labs",
-    description:
-        "Cadmus Labs - Innovative software solutions for businesses and individuals. Explore our offerings and drive your digital transformation.",
+    name: FULL_NAME,
+    short_name: FULL_NAME,
+    description: MAIN_DESCRIPTION,
     start_url: "/",
     background_color: "#ffffff",
     theme_color: "#000000",
@@ -39,3 +40,4 @@ const manifest = (): MetadataRoute.Manifest => ({
 });
 
 export default manifest;
+export const dynamic = "force-static";

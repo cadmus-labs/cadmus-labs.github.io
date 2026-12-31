@@ -20,11 +20,11 @@ export interface ImageAsset {
     blurDataURL?: string;
 }
 
-export const Photos: Record<string, ImageAsset> = {
+export const Photos = {
     AnalyzePhoto: {
         src: "/assets/analyze-photo.svg",
         alt: "Analyze Photo",
         width: 5000,
         height: 5000,
     },
-};
+} satisfies Record<string, ImageAsset>;

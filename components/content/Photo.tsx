@@ -12,11 +12,11 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Box } from "@mui/material";
 import Image from "next/image";
-import React from "react";
+import type React from "react";
 
 import type { ImageAsset } from "@/constants/images";
+import { cn } from "@/shadcn/lib/cn";
 
 interface PhotoProps {
     photo: ImageAsset;
@@ -24,30 +24,19 @@ interface PhotoProps {
 }
 
 const Photo = ({ photo, float }: PhotoProps): React.ReactElement => (
-    <Box
-        sx={{
-            position: "relative",
-            float,
-            height: "auto",
-            width: { xs: "100%", md: "20vw" },
-            my: 2,
-            ml: float === "left" ? 0 : 2,
-            mr: float === "right" ? 0 : 2,
-        }}
+    <div
+        className={cn(
+            "my-4 w-full md:w-[20vw]",
+            float === "left" ? "float-left mr-4" : "float-right ml-4",
+        )}
     >
         <Image
-            width={photo.width}
-            height={photo.height}
-            src={photo.src}
+            {...photo}
             alt={photo.alt}
-            placeholder={photo.blurDataURL === undefined ? undefined : "blur"}
-            blurDataURL={photo.blurDataURL}
-            style={{
-                height: "auto",
-                maxWidth: "100%",
-            }}
+            sizes="(min-width: 56.25rem) 20vw, 100vw"
+            className="h-auto max-w-full"
         />
-    </Box>
+    </div>
 );
 
 export default Photo;

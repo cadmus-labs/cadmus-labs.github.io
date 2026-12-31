@@ -1,0 +1,55 @@
+/*
+ * Cadmus Labs - All Rights Reserved
+ *
+ * This source code and its associated files are the
+ * confidential and proprietary information of Cadmus Labs.
+ * Unauthorized reproduction, distribution, or disclosure
+ * in any form, in whole or in part, is strictly prohibited
+ * except as explicitly provided under a separate license
+ * agreement with Cadmus Labs.
+ *
+ * Website: https://cadmus-labs.github.io
+ *
+ * © 2026 Cadmus Labs. All rights reserved.
+ */
+
+:root {
+    color-scheme: light;
+
+    --background: #fff;
+    --foreground: rgb(0 0 0 / 87%);
+    --card: #fff;
+    --card-foreground: rgb(0 0 0 / 87%);
+    --primary: #673ab7;
+    --primary-foreground: #fff;
+    --secondary: #651fff;
+    --secondary-foreground: #fff;
+    --muted: #f5f5f5;
+    --muted-foreground: rgb(0 0 0 / 60%);
+    --destructive: #d32f2f;
+    --border: rgb(0 0 0 / 12%);
+    --input: rgb(0 0 0 / 23%);
+    --ring: #673ab7;
+    --radius: 0.25rem;
+    --link: #616161;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --background: #121212;
+    --foreground: #fff;
+    --card: #1e1e1e;
+    --card-foreground: #fff;
+    --primary: #b39ddb;
+    --primary-foreground: rgb(0 0 0 / 87%);
+    --secondary: #b388ff;
+    --secondary-foreground: rgb(0 0 0 / 87%);
+    --muted: #2c2c2c;
+    --muted-foreground: rgb(255 255 255 / 70%);
+    --destructive: #f44336;
+    --border: rgb(255 255 255 / 12%);
+    --input: rgb(255 255 255 / 23%);
+    --ring: #b39ddb;
+    --link: #bdbdbd;
+}

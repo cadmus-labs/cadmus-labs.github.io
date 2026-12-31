@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,25 +12,32 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Button, Tab, Tabs, Typography } from "@mui/material";
-import { useRouter, useSelectedLayoutSegments } from "next/navigation";
-import React from "react";
+"use client";
 
-import Logo from "@/components/content/Logo";
+import type { Route } from "next";
+import { useSelectedLayoutSegment } from "next/navigation";
+import type React from "react";
+
+import { Link, Logo } from "@/components/content";
 import { Logos } from "@/constants/logos";
+import { cn } from "@/shadcn/lib/cn";
+import { buttonVariants } from "@/shadcn/ui";
 
 interface TabPage {
-    subPath: string;
+    segment: string | null;
+    path: Route;
     title: string;
 }
 
 const tabPages: TabPage[] = [
     {
-        subPath: "/",
+        segment: null,
+        path: "/solutions/website-oracle",
         title: "Overview",
     },
     {
-        subPath: "/terms-of-use",
+        segment: "terms-of-use",
+        path: "/solutions/website-oracle/terms-of-use",
         title: "Terms of Use",
     },
 ];
@@ -43,54 +49,44 @@ interface WebsiteOracleProps {
 const WebsiteOracle = ({
     children,
 }: WebsiteOracleProps): React.ReactElement => {
-    const router = useRouter();
-    const selectedSubPaths = useSelectedLayoutSegments();
-    const selectedIndex =
-        selectedSubPaths.length === 0
-            ? 0
-            : Math.max(
-                  tabPages.findIndex(
-                      (t) => t.subPath === `/${selectedSubPaths[0]}`,
-                  ),
-                  0,
-              );
+    const selectedSegment = useSelectedLayoutSegment();
     return (
-        <React.Fragment>
-            <Typography variant="h5" component="h1">
+        <>
+            <h1 className="text-2xl tracking-normal">
                 Website Oracle: Your Ultimate Website Analysis Solution
-            </Typography>
-            <Logo height={"4em"} logo={Logos.websiteOracle} />
-            <Button
-                sx={{ my: 2 }}
-                size="small"
-                variant="outlined"
+            </h1>
+            <Logo height="4em" logo={Logos.websiteOracle} />
+            <Link
                 href="https://rapidapi.com/cadmus-labs-cadmus-labs-admin/api/website-oracle"
                 target="_blank"
+                className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "my-4 border-primary/50 text-[0.8125rem] tracking-[0.0286em] text-primary uppercase",
+                )}
             >
                 View on Rapid API
-            </Button>
-            <React.Fragment>
-                <Tabs
-                    value={selectedIndex ?? 0}
-                    onChange={(
-                        _event: React.SyntheticEvent,
-                        newValue: number,
-                    ) => {
-                        router.push(
-                            `/solutions/website-oracle${tabPages[newValue].subPath}`,
-                        );
-                    }}
-                    indicatorColor="secondary"
-                    textColor="inherit"
-                    variant="scrollable"
-                >
-                    {tabPages.map((t) => (
-                        <Tab key={t.title} label={t.title} />
-                    ))}
-                </Tabs>
-                {children}
-            </React.Fragment>
-        </React.Fragment>
+            </Link>
+            <nav aria-label="Website Oracle" className="flex overflow-x-auto">
+                {tabPages.map((tabPage) => {
+                    const isSelected = tabPage.segment === selectedSegment;
+                    return (
+                        <Link
+                            key={tabPage.path}
+                            href={tabPage.path}
+                            aria-current={isSelected ? "page" : undefined}
+                            className={cn(
+                                "border-b-2 border-transparent px-4 py-3.5 text-sm leading-4.5 font-medium tracking-[0.0286em] whitespace-nowrap text-muted-foreground uppercase focus-visible:-outline-offset-2",
+                                isSelected &&
+                                    "border-secondary text-foreground",
+                            )}
+                        >
+                            {tabPage.title}
+                        </Link>
+                    );
+                })}
+            </nav>
+            {children}
+        </>
     );
 };
 
