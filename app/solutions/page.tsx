@@ -13,7 +13,7 @@
  * © 2023 Cadmus Labs. All rights reserved.
  */
 import type { Route } from "next";
-import Image from "next/image";
+import Image from "next-image-export-optimizer";
 import type React from "react";
 
 import { Link } from "@/components/content";
@@ -45,11 +45,11 @@ const Solutions = (): React.ReactElement => (
                 <Link key={solution.name} href={solution.path}>
                     <Card className="max-w-86.25 gap-0 rounded-lg py-0 text-base shadow-md ring-0 transition-shadow hover:shadow-lg">
                         <Image
-                            src={solution.logo.src.light}
+                            src={solution.logo.srcLight}
                             alt={solution.logo.alt}
-                            width={solution.logo.width}
-                            height={solution.logo.height}
                             sizes="345px"
+                            loading="eager"
+                            fetchPriority="high"
                             className="h-auto w-full"
                         />
                         <CardContent className="p-4">

@@ -19,7 +19,6 @@ export const createCspValues = (): string[] => {
         "img-src": [
             "'self'",
             "data:",
-            "https://cadmus-labs.imgix.net",
             "https://www.google.lk",
             "https://www.googletagmanager.com",
         ],

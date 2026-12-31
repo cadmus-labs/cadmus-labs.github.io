@@ -12,7 +12,7 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import Image from "next/image";
+import Image from "next-image-export-optimizer";
 import type React from "react";
 
 import type { ImageAsset } from "@/constants/images";
@@ -33,6 +33,8 @@ const Photo = ({ photo, float }: PhotoProps): React.ReactElement => (
         <Image
             {...photo}
             alt={photo.alt}
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 56.25rem) 20vw, 100vw"
             className="h-auto max-w-full"
         />

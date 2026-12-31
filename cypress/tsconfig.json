@@ -12,6 +12,7 @@
         "types": ["cypress", "node", "@testing-library/cypress"],
         "paths": {
             "@/app/*": ["../app/*"],
+            "@/assets/*": ["../assets/*"],
             "@/components/*": ["../components/*"],
             "@/constants/*": ["../constants/*"],
             "@/hooks/*": ["../hooks/*"],

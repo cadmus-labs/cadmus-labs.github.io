@@ -25,6 +25,10 @@ const withPWA = nextPwa({
         process.env.BUILD_TYPE === "test",
     dest: "public",
     register: true,
+
+    // Pages render the optimized variants, so caching the originals would only
+    // slow down the service worker's installation.
+    buildExcludes: [/static\/media\/.*\.(webp|jpe?g|png|gif)$/i],
 });
 
 export default withBundleAnalyzer(
@@ -32,9 +36,20 @@ export default withBundleAnalyzer(
         output: "export",
         images: {
             loader: "custom",
-            loaderFile: "./nextImageLoader.js",
+            imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+            deviceSizes: [640, 720, 750, 828, 1080, 1200, 1920, 2048, 3840],
         },
+        transpilePackages: ["next-image-export-optimizer"],
         productionBrowserSourceMaps: true,
         reactStrictMode: true,
+        env: {
+            nextImageExportOptimizer_imageFolderPath: "public/images",
+            nextImageExportOptimizer_exportFolderPath: "./out",
+            nextImageExportOptimizer_quality: "75",
+            nextImageExportOptimizer_storePicturesInWEBP: "true",
+            nextImageExportOptimizer_exportFolderName: "optimized-images",
+            nextImageExportOptimizer_generateAndUseBlurImages: "true",
+            nextImageExportOptimizer_remoteImageCacheTTL: "0",
+        },
     }),
 );

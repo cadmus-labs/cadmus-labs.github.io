@@ -12,23 +12,20 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-export interface LogoAsset {
-    src: Record<"light" | "dark", string>;
-    alt: string;
-    width: number;
-    height: number;
-}
+import type { StaticImageData } from "next/image";
 
-const WEBSITE_ORACLE_LOGO_SRC = "/assets/website-oracle-logo.jpg";
+import websiteOracleLogoImage from "@/assets/website-oracle-logo.jpg";
+
+export interface LogoAsset {
+    srcLight: StaticImageData;
+    srcDark: StaticImageData;
+    alt: string;
+}
 
 export const Logos = {
     websiteOracle: {
-        src: {
-            light: WEBSITE_ORACLE_LOGO_SRC,
-            dark: WEBSITE_ORACLE_LOGO_SRC,
-        },
+        srcLight: websiteOracleLogoImage,
+        srcDark: websiteOracleLogoImage,
         alt: "Website Oracle",
-        width: 5000,
-        height: 5000,
     },
 } satisfies Record<string, LogoAsset>;

@@ -32,7 +32,7 @@ describe("createCspValues", () => {
         expect(createCspValues()).toEqual([
             "default-src 'none'",
             "manifest-src 'self'",
-            "img-src 'self' data: https://cadmus-labs.imgix.net https://www.google.lk https://www.googletagmanager.com",
+            "img-src 'self' data: https://www.google.lk https://www.googletagmanager.com",
             "style-src 'unsafe-inline'",
             "style-src-elem 'self' 'unsafe-inline'",
             "font-src 'self'",
