@@ -12,19 +12,6 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Box, CircularProgress } from "@mui/material";
-
-const Loading = (): React.ReactElement => (
-    <Box
-        sx={{
-            display: "flex",
-            justifyContent: "center",
-            pt: "25%",
-            height: "100vh",
-        }}
-    >
-        <CircularProgress />
-    </Box>
-);
+import Loading from "@/app/loading";
 
 export default Loading;

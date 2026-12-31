@@ -17,12 +17,17 @@ public/workbox-*.js.map
 coverage
 .nyc_output
 
+# Cypress
+cypress/videos/**
+cypress/screenshots/**
+
 # Misc
 .DS_Store
 *.pem
 
 # Debug
 npm-debug.log*
+.pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 

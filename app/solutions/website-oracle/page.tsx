@@ -12,13 +12,16 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Link } from "@mui/material";
-import React from "react";
+import type React from "react";
 
-import Paragraph from "@/components/content/Paragraph";
-import Photo from "@/components/content/Photo";
-import Section from "@/components/content/Section";
-import SectionHeading from "@/components/content/SectionHeading";
+import {
+    Link,
+    List,
+    Paragraph,
+    Photo,
+    Section,
+    SectionHeading,
+} from "@/components/content";
 import { Photos } from "@/constants/images";
 
 const WebsiteOracle = (): React.ReactElement => {
@@ -64,7 +67,7 @@ const WebsiteOracle = (): React.ReactElement => {
                 API beyond the scope of the agreed Terms.
             </Paragraph>
             <SectionHeading>Key Features</SectionHeading>
-            <ul>
+            <List component="ul">
                 <li>
                     Analyze Dependencies and Broken Links: Discover the hidden
                     intricacies of your website&apos;s dependency graph and
@@ -87,17 +90,17 @@ const WebsiteOracle = (): React.ReactElement => {
                     textual content of web pages for further processing and
                     insights.
                 </li>
-            </ul>
+            </List>
             <SectionHeading>Eco System</SectionHeading>
-            <ul>
+            <List component="ul">
                 <li>
                     GitHub Actions
-                    <ul>
+                    <List component="ul">
                         <li>{checkWebsiteDependencies}</li>
                         <li>{checkWebsiteCertificate}</li>
-                    </ul>
+                    </List>
                 </li>
-            </ul>
+            </List>
             <SectionHeading>Support</SectionHeading>
             <Paragraph>
                 If you require assistance or have any inquiries regarding the

@@ -12,19 +12,17 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Box, CircularProgress } from "@mui/material";
+import type React from "react";
+
+import { Spinner } from "@/shadcn/ui";
 
 const Loading = (): React.ReactElement => (
-    <Box
-        sx={{
-            display: "flex",
-            justifyContent: "center",
-            pt: "25%",
-            height: "100vh",
-        }}
-    >
-        <CircularProgress />
-    </Box>
+    <div className="flex h-screen justify-center pt-[25%]">
+        <Spinner
+            data-testid="route-segment-loading-spinner"
+            className="size-10 text-primary"
+        />
+    </div>
 );
 
 export default Loading;

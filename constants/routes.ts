@@ -14,52 +14,27 @@
  */
 import type { Route as NextRoute } from "next";
 
-/*
- * Internal model for type safety starts here
- */
-
-interface _Route {
-    name: string;
-    path: NextRoute<string>;
-    subRoutes?: _Route[];
-}
-
-const _Routes: _Route[] = [
-    {
-        name: "Solutions",
-        path: "/solutions",
-        subRoutes: [
-            {
-                name: "Website Oracle",
-                path: "/solutions/website-oracle",
-            },
-        ],
-    },
-];
-
-/*
- * Internal model for type safety ends here
- */
-
 export interface Route {
     name: string;
-    path: NextRoute<string>;
+    path: NextRoute;
     subRoutes?: Record<string, Route>;
 }
 
-const buildRoutes = (currentRoutes: _Route[]): Record<string, Route> => {
-    const routesMap: Record<string, Route> = {};
-    currentRoutes.forEach((route) => {
-        routesMap[route.path] = {
-            name: route.name,
-            path: route.path,
-            subRoutes:
-                route.subRoutes === undefined
-                    ? undefined
-                    : buildRoutes(route.subRoutes),
-        };
-    });
-    return routesMap;
+export const Routes: Record<string, Route> = {
+    "/solutions": {
+        name: "Solutions",
+        path: "/solutions",
+        subRoutes: {
+            "/solutions/website-oracle": {
+                name: "Website Oracle",
+                path: "/solutions/website-oracle",
+            },
+        },
+    },
 };
 
-export const Routes: Record<string, Route> = buildRoutes(_Routes);
+export const getRoutePaths = (routes: Record<string, Route>): string[] =>
+    Object.values(routes).flatMap((route) => [
+        route.path,
+        ...getRoutePaths(route.subRoutes ?? {}),
+    ]);

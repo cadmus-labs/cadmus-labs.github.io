@@ -21,7 +21,7 @@ export interface LogoAsset {
 
 const WEBSITE_ORACLE_LOGO_SRC = "/assets/website-oracle-logo.jpg";
 
-export const Logos: Record<string, LogoAsset> = {
+export const Logos = {
     websiteOracle: {
         src: {
             light: WEBSITE_ORACLE_LOGO_SRC,
@@ -31,4 +31,4 @@ export const Logos: Record<string, LogoAsset> = {
         width: 5000,
         height: 5000,
     },
-};
+} satisfies Record<string, LogoAsset>;

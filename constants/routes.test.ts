@@ -10,6 +10,15 @@
  *
  * Website: https://cadmus-labs.github.io
  *
- * © 2023 Cadmus Labs. All rights reserved.
+ * © 2026 Cadmus Labs. All rights reserved.
  */
-import "@testing-library/jest-dom";
+import { expect, it } from "@jest/globals";
+
+import { getRoutePaths, Routes } from "@/constants/routes";
+
+it("collects the paths of nested routes, parents first", () => {
+    expect(getRoutePaths(Routes)).toEqual([
+        "/solutions",
+        "/solutions/website-oracle",
+    ]);
+});

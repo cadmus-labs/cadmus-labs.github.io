@@ -12,57 +12,60 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { AppBar, Container, Toolbar, Typography } from "@mui/material";
-import type { Viewport, Metadata } from "next";
-import { Roboto } from "next/font/google";
-import Link from "next/link";
+import "./app.css";
+
+import type { Metadata, Viewport } from "next";
+import { ThemeProvider } from "next-themes";
 import Script from "next/script";
 import React from "react";
 
+import { Link } from "@/components/content";
 import RouterBreadcrumbs from "@/components/RouterBreadcrumbs";
-import { WebsiteThemeProvider } from "@/components/theme";
+import defaultFont from "@/components/theme/fonts";
 import WebVitals from "@/components/WebVitals";
-import "@/styles/main.css";
-
-const FULL_NAME = "Cadmus Labs";
-const DESCRIPTION = `${FULL_NAME} - Innovative software solutions for businesses and individuals. Explore our offerings and drive your digital transformation.`;
-const PUBLIC_URL = process.env.PUBLIC_URL ?? "https://cadmus-labs.github.io";
+import {
+    CONTACT_EMAIL,
+    FULL_NAME,
+    MAIN_DESCRIPTION,
+    WEBSITE_PUBLIC_URL,
+} from "@/constants/metadata";
+import { createCspValues } from "@/utils/common/csp";
 
 const GA_TRACKING_ID = "GTM-WGFR7MN";
 const GOOGLE_SITE_VERIFICATION = "M8dg6gzVYU0noXFvsPOqknm_WjREFeNE212YeUk0g30";
 const YANDEX_VERIFICATION = "e69c5a3df2c9a0e8";
 
 export const metadata: Metadata = {
-    title: `${FULL_NAME}`,
-    description: DESCRIPTION,
-    metadataBase: new URL(PUBLIC_URL),
+    title: FULL_NAME,
+    description: MAIN_DESCRIPTION,
+    metadataBase: new URL(WEBSITE_PUBLIC_URL),
     applicationName: FULL_NAME,
-    authors: { name: FULL_NAME, url: PUBLIC_URL },
+    authors: { name: FULL_NAME, url: WEBSITE_PUBLIC_URL },
     creator: FULL_NAME,
     publisher: FULL_NAME,
     generator: "Next.js",
     keywords: ["Cadmus Labs", "APIs", "Software Solutions"],
     referrer: "origin",
-    robots: `${PUBLIC_URL}/robots.txt`,
+    robots: `${WEBSITE_PUBLIC_URL}/robots.txt`,
     alternates: {
-        canonical: PUBLIC_URL,
+        canonical: WEBSITE_PUBLIC_URL,
     },
     icons: {
-        icon: `${PUBLIC_URL}/icon-maskable-x512.png`,
-        shortcut: `${PUBLIC_URL}/icon-maskable-x512.png`,
-        apple: `${PUBLIC_URL}/icon-maskable-x512.png`,
+        icon: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
+        shortcut: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
+        apple: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
     },
-    manifest: `${PUBLIC_URL}/manifest.webmanifest`,
+    manifest: `${WEBSITE_PUBLIC_URL}/manifest.webmanifest`,
     openGraph: {
         type: "website",
         title: FULL_NAME,
-        description: DESCRIPTION,
-        emails: "cadmuslabsinnovations@gmail.com",
-        url: PUBLIC_URL,
+        description: MAIN_DESCRIPTION,
+        emails: CONTACT_EMAIL,
+        url: WEBSITE_PUBLIC_URL,
         siteName: FULL_NAME,
         locale: "en_US",
         images: {
-            url: `${PUBLIC_URL}/icon-maskable-x512.png`,
+            url: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
             alt: FULL_NAME,
             type: "image/jpeg",
             width: 1960,
@@ -77,7 +80,7 @@ export const metadata: Metadata = {
         capable: true,
         title: FULL_NAME,
         startupImage: {
-            url: `${PUBLIC_URL}/icon-maskable-x512.png`,
+            url: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
             media: "image/jpeg",
         },
         statusBarStyle: "black-translucent",
@@ -102,7 +105,7 @@ export const viewport: Viewport = {
             color: "#000000",
         },
     ],
-    colorScheme: "light",
+    colorScheme: "light dark",
     minimumScale: 1,
     initialScale: 1,
     width: "device-width",
@@ -111,46 +114,6 @@ export const viewport: Viewport = {
     interactiveWidget: "resizes-visual",
 };
 
-const createCspValues = (): string[] => {
-    const cspValues = {
-        "default-src": ["'none'"],
-        "manifest-src": ["'self'"],
-        "img-src": [
-            "'self'",
-            "data:",
-            "https://cadmus-labs.imgix.net",
-            "https://www.google.lk",
-            "https://www.googletagmanager.com",
-        ],
-        "style-src": ["'unsafe-inline'"],
-        "style-src-elem": ["'self'", "'unsafe-inline'"],
-        "font-src": ["'self'"],
-        "script-src": [
-            "'self'",
-            "https://www.googletagmanager.com",
-            "http://www.googletagmanager.com",
-            "'unsafe-inline'",
-        ],
-        "connect-src": ["'self'", "https://www.google-analytics.com"],
-    };
-    if (
-        process.env.NODE_ENV === "development" ||
-        process.env.BUILD_TYPE === "test"
-    ) {
-        cspValues["script-src"].push("'unsafe-eval'");
-    }
-    const csps: string[] = [];
-    for (const [cspKey, cspValue] of Object.entries(cspValues)) {
-        csps.push(`${cspKey} ${cspValue.join(" ")}`);
-    }
-    return csps;
-};
-
-const roboto = Roboto({
-    weight: "400",
-    subsets: ["latin"],
-});
-
 interface RootLayoutProps {
     children: React.ReactNode;
 }
@@ -158,7 +121,11 @@ interface RootLayoutProps {
 const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
     const csps = createCspValues();
     return (
-        <html lang="en">
+        <html
+            lang="en"
+            className={defaultFont.variable}
+            suppressHydrationWarning
+        >
             <head>
                 <meta charSet="UTF-8" />
 
@@ -187,12 +154,12 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                             "image": {
                                 "height": "1960",
                                 "width": "1960",
-                                "url": `${PUBLIC_URL}/assets/logo.png`,
+                                "url": `${WEBSITE_PUBLIC_URL}/assets/logo.png`,
                                 "@type": "imageObject",
                             },
-                            "url": PUBLIC_URL,
+                            "url": WEBSITE_PUBLIC_URL,
                             "sameAs": ["https://github.com/cadmus-labs"],
-                            "description": DESCRIPTION,
+                            "description": MAIN_DESCRIPTION,
                             "name": FULL_NAME,
                             "@context": "https://schema.org",
                         }),
@@ -235,36 +202,27 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                     ></iframe>
                 </noscript>
                 {/* End Google Tag Manager (noscript) */}
-                <main className={roboto.className}>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                >
                     <React.StrictMode>
                         <WebVitals />
-                        <WebsiteThemeProvider>
-                            <Container>
-                                <AppBar
-                                    position="static"
-                                    color="transparent"
-                                    enableColorOnDark={true}
-                                    elevation={0}
+                        <div className="mx-auto max-w-300 px-4 pb-2.5 sm:px-6">
+                            <header className="flex h-14 items-center sm:h-16">
+                                <Link
+                                    href="/"
+                                    className="text-2xl tracking-normal"
                                 >
-                                    <Toolbar disableGutters>
-                                        <Link href="/" passHref>
-                                            <Typography
-                                                variant="h5"
-                                                component="div"
-                                                sx={{ flexGrow: 1 }}
-                                            >
-                                                Cadmus Labs
-                                            </Typography>
-                                        </Link>
-                                    </Toolbar>
-                                </AppBar>
-                                <RouterBreadcrumbs />
-                                {children}
-                                <Container sx={{ height: 10 }} />
-                            </Container>
-                        </WebsiteThemeProvider>
+                                    {FULL_NAME}
+                                </Link>
+                            </header>
+                            <RouterBreadcrumbs />
+                            <main>{children}</main>
+                        </div>
                     </React.StrictMode>
-                </main>
+                </ThemeProvider>
             </body>
         </html>
     );

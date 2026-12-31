@@ -12,7 +12,7 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Typography } from "@mui/material";
+import type React from "react";
 
 interface SectionHeadingProps {
     children: React.ReactNode;
@@ -21,9 +21,9 @@ interface SectionHeadingProps {
 const SectionHeading = ({
     children,
 }: SectionHeadingProps): React.ReactElement => (
-    <Typography variant="h6" component="h2" sx={{ pt: 2 }}>
+    <h2 className="pt-4 text-xl leading-8 font-medium tracking-[0.0075em]">
         {children}
-    </Typography>
+    </h2>
 );
 
 export default SectionHeading;

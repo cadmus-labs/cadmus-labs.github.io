@@ -12,20 +12,14 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Typography } from "@mui/material";
+import type React from "react";
 
 interface ParagraphProps {
     children: React.ReactNode;
 }
 
 const Paragraph = ({ children }: ParagraphProps): React.ReactElement => (
-    <Typography
-        variant="body1"
-        gutterBottom
-        sx={{ m: 0, pt: 2, textAlign: "justify" }}
-    >
-        {children}
-    </Typography>
+    <p className="pt-4 text-justify">{children}</p>
 );
 
 export default Paragraph;

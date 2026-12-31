@@ -12,20 +12,19 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { Link } from "@mui/material";
-import React from "react";
+import type React from "react";
 
-import Paragraph from "@/components/content/Paragraph";
-import Section from "@/components/content/Section";
+import { Link, List, Paragraph, Section } from "@/components/content";
+import { CONTACT_EMAIL } from "@/constants/metadata";
 
 const TermsOfUse = (): React.ReactElement => {
     const cadmusLabsEmail = (
-        <Link href="mailto:cadmuslabsinnovations@gmail.com">
-            cadmuslabsinnovations@gmail.com
+        <Link href={`mailto:${CONTACT_EMAIL}`} className="underline">
+            {CONTACT_EMAIL}
         </Link>
     );
     return (
-        <React.Fragment>
+        <>
             <Section>
                 <Paragraph>
                     These Terms of Use (&quot;Terms&quot;) govern the use of the
@@ -35,10 +34,10 @@ const TermsOfUse = (): React.ReactElement => {
                     read, understood, and agree to be bound by these Terms. If
                     you do not agree with these Terms, you must not use the API.
                 </Paragraph>
-                <ol className="num-prefixed-list">
+                <List component="ol" className="num-prefixed-list">
                     <li>
                         API Usage
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 Permitted Use: The API is intended for
                                 legitimate and lawful purposes only. You may use
@@ -51,7 +50,10 @@ const TermsOfUse = (): React.ReactElement => {
                                 malicious, illegal, or unauthorized purposes.
                                 Prohibited activities include, but are not
                                 limited to:
-                                <ol className="num-prefixed-list">
+                                <List
+                                    component="ol"
+                                    className="num-prefixed-list"
+                                >
                                     <li>
                                         Conducting any activity that compromises
                                         the security or integrity of websites,
@@ -71,13 +73,13 @@ const TermsOfUse = (): React.ReactElement => {
                                         regulations, or the rights of others
                                         while using the API.
                                     </li>
-                                </ol>
+                                </List>
                             </li>
-                        </ol>
+                        </List>
                     </li>
                     <li>
                         Authorization and Compliance
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 Website Ownership: By using the API, you
                                 represent and warrant that you have the legal
@@ -107,11 +109,11 @@ const TermsOfUse = (): React.ReactElement => {
                                 API are lawful and do not infringe upon the
                                 rights of others.
                             </li>
-                        </ol>
+                        </List>
                     </li>
                     <li>
                         Ownership and Intellectual Property
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 API Ownership: The API and all related
                                 materials, including but not limited to
@@ -130,11 +132,11 @@ const TermsOfUse = (): React.ReactElement => {
                                 sublicense, modify, or reproduce the API, in
                                 whole or in part.
                             </li>
-                        </ol>
+                        </List>
                     </li>
                     <li>
                         Disclaimer and Limitation of Liability
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 Disclaimer: The API is provided &quot;as
                                 is,&quot; without any warranties,
@@ -159,22 +161,22 @@ const TermsOfUse = (): React.ReactElement => {
                                 liable for any actions or outcomes based on the
                                 results obtained through the API.
                             </li>
-                        </ol>
+                        </List>
                     </li>
                     <li>
                         Termination
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 Termination: The Company reserves the right to
                                 suspend or terminate your access to the API at
                                 any time for any reason, including but not
                                 limited to a violation of these Terms.
                             </li>
-                        </ol>
+                        </List>
                     </li>
                     <li>
                         Governing Law and Dispute Resolution
-                        <ol className="num-prefixed-list">
+                        <List component="ol" className="num-prefixed-list">
                             <li>
                                 Governing Law: These Terms shall be governed by
                                 and construed in accordance with the laws of the
@@ -193,9 +195,9 @@ const TermsOfUse = (): React.ReactElement => {
                                 Zealand, and the language of arbitration shall
                                 be English.
                             </li>
-                        </ol>
+                        </List>
                     </li>
-                </ol>
+                </List>
             </Section>
             <Section>
                 By using the API, you acknowledge that you have read,
@@ -203,8 +205,8 @@ const TermsOfUse = (): React.ReactElement => {
                 any questions or concerns about these Terms or the use of the
                 API, please contact us at {cadmusLabsEmail}.
             </Section>
-            <Section sx={{ py: 3 }}>Last updated: 18/07/2023</Section>
-        </React.Fragment>
+            <Section className="py-6">Last updated: 18/07/2023</Section>
+        </>
     );
 };
 

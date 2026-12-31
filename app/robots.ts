@@ -12,18 +12,17 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { type MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
-const PUBLIC_URL = process.env.PUBLIC_URL ?? "https://cadmus-labs.github.io";
+import { WEBSITE_PUBLIC_URL } from "@/constants/metadata";
 
-export default function robots(): MetadataRoute.Robots {
-    return {
-        rules: {
-            userAgent: "*",
-            allow: "/",
-        },
-        sitemap: `${
-            PUBLIC_URL.endsWith("/") ? PUBLIC_URL : `${PUBLIC_URL}/`
-        }sitemap.xml`,
-    };
-}
+const robots = (): MetadataRoute.Robots => ({
+    rules: {
+        userAgent: "*",
+        allow: "/",
+    },
+    sitemap: `${WEBSITE_PUBLIC_URL}/sitemap.xml`,
+});
+
+export default robots;
+export const dynamic = "force-static";

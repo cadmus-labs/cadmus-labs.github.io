@@ -1,4 +1,3 @@
-"use client";
 /*
  * Cadmus Labs - All Rights Reserved
  *
@@ -13,78 +12,71 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-import { KeyboardArrowRight } from "@mui/icons-material";
-import { Breadcrumbs, Typography } from "@mui/material";
+"use client";
+
 import type { Route as NextRoute } from "next";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import React from "react";
 
+import { Link } from "@/components/content";
 import { Routes, type Route } from "@/constants/routes";
+import { useRoutePathname } from "@/hooks/useRoutePathname";
+import {
+    Breadcrumb,
+    BreadcrumbItem,
+    BreadcrumbLink,
+    BreadcrumbList,
+    BreadcrumbPage,
+    BreadcrumbSeparator,
+} from "@/shadcn/ui";
 
-const RouterBreadcrumbs = (): React.ReactElement | null => {
-    const pathname = usePathname();
-    const pathnames =
-        pathname == null ? [] : pathname.split("/").filter((x) => x);
+interface RouterBreadcrumbsProps {
+    topLevelRoutes?: Record<string, Route>;
+}
 
-    const breadcrumbs: Array<{ name: string; path?: NextRoute<string> }> = [
-        {
-            name: "Home",
-            path: pathnames.length > 0 ? "/" : undefined,
-        },
+const RouterBreadcrumbs = ({
+    topLevelRoutes = Routes,
+}: RouterBreadcrumbsProps): React.ReactElement => {
+    const pathnames = (useRoutePathname() ?? "").split("/").filter(Boolean);
+
+    // Ancestors link to their page. The page itself does not, and is left out
+    // when it has no entry in the routes.
+    const breadcrumbs: { name: string; path?: NextRoute }[] = [
+        pathnames.length > 0 ? { name: "Home", path: "/" } : { name: "Home" },
     ];
-    if (pathnames.length > 0) {
-        const visitRoutes = (
-            currentRoutes: Record<string, Route>,
-            currentPathnames: string[],
-            currentBasePath: string,
-        ): void => {
-            if (currentPathnames.length > 0) {
-                const currentSubPath =
-                    currentBasePath + "/" + currentPathnames[0];
-                if (currentSubPath in currentRoutes) {
-                    const route = currentRoutes[currentSubPath];
-                    if (currentPathnames.length > 1) {
-                        breadcrumbs.push({
-                            name: route.name,
-                            path: currentSubPath as NextRoute<string>,
-                        });
-                        if (route.subRoutes !== undefined) {
-                            visitRoutes(
-                                route.subRoutes,
-                                currentPathnames.slice(1),
-                                currentSubPath,
-                            );
-                        }
-                    } else {
-                        breadcrumbs.push({
-                            name: route.name,
-                        });
-                    }
-                }
-            }
-        };
-        visitRoutes(Routes, pathnames, "");
+    let currentRoutes: Record<string, Route> | undefined = topLevelRoutes;
+    for (const index of pathnames.keys()) {
+        const route: Route | undefined =
+            currentRoutes?.[`/${pathnames.slice(0, index + 1).join("/")}`];
+        if (route === undefined) break;
+        breadcrumbs.push(
+            index < pathnames.length - 1
+                ? { name: route.name, path: route.path }
+                : { name: route.name },
+        );
+        currentRoutes = route.subRoutes;
     }
 
     return (
-        <Breadcrumbs
-            aria-label="breadcrumb"
-            sx={{ my: 3 }}
-            separator={<KeyboardArrowRight />}
-        >
-            {breadcrumbs.map((breadcrumb) => {
-                return breadcrumb.path === undefined ? (
-                    <Typography color="textPrimary" key={breadcrumb.name}>
-                        {breadcrumb.name}
-                    </Typography>
-                ) : (
-                    <Link passHref href={breadcrumb.path} key={breadcrumb.name}>
-                        {breadcrumb.name}
-                    </Link>
-                );
-            })}
-        </Breadcrumbs>
+        <Breadcrumb className="my-6">
+            <BreadcrumbList className="gap-2 text-base">
+                {breadcrumbs.map(({ name, path }, index) => (
+                    <React.Fragment key={name}>
+                        {index > 0 && (
+                            <BreadcrumbSeparator className="[&>svg]:size-6" />
+                        )}
+                        <BreadcrumbItem>
+                            {path === undefined ? (
+                                <BreadcrumbPage>{name}</BreadcrumbPage>
+                            ) : (
+                                <BreadcrumbLink render={<Link href={path} />}>
+                                    {name}
+                                </BreadcrumbLink>
+                            )}
+                        </BreadcrumbItem>
+                    </React.Fragment>
+                ))}
+            </BreadcrumbList>
+        </Breadcrumb>
     );
 };
 
