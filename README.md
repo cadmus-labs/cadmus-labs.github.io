@@ -27,6 +27,8 @@ The end-to-end tests check the built site. Run `pnpm run build`, then
 
 All settings are optional and are read at build time.
 
-| Variable                  | Purpose                                 |
-| ------------------------- | --------------------------------------- |
-| `NEXT_PUBLIC_WEBSITE_URL` | Public URL, if not the GitHub Pages one |
+| Variable                                               | Purpose                                 |
+| ------------------------------------------------------ | --------------------------------------- |
+| `NEXT_PUBLIC_WEBSITE_URL`                              | Public URL, if not the GitHub Pages one |
+| `NEXT_PUBLIC_SENTRY_DSN`                               | Turns on error reporting to Sentry      |
+| `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` | Upload source maps to Sentry            |

@@ -48,6 +48,7 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
   exist only in a full `pnpm run build`.
 - **Content security policy:** it is a `<meta>` tag built in
   `utils/common/csp.ts`. A new external host must be added there.
+- **Sentry:** it is off unless `NEXT_PUBLIC_SENTRY_DSN` is set at build time.
 - **Unknown URLs:** `app/404/page.tsx` sends them to the home page.
 
 ## Tests

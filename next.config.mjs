@@ -13,6 +13,7 @@
  * © 2023 Cadmus Labs. All rights reserved.
  */
 import NextBundleAnalyzer from "@next/bundle-analyzer";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import nextPwa from "next-pwa";
 
 const withBundleAnalyzer = NextBundleAnalyzer({
@@ -26,12 +27,23 @@ const withPWA = nextPwa({
     dest: "public",
     register: true,
 
-    // Pages render the optimized variants, so caching the originals would only
-    // slow down the service worker's installation.
-    buildExcludes: [/static\/media\/.*\.(webp|jpe?g|png|gif)$/i],
+    // Pages never load the original images or, outside of developer tools, the
+    // source maps, so caching them would only slow down the installation.
+    buildExcludes: [/static\/media\/.*\.(webp|jpe?g|png|gif)$/i, /\.map$/],
 });
 
-export default withBundleAnalyzer(
+const sentryConfig = {
+    // Uploading source maps needs credentials, which only the deploy build has.
+    sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+    org: process.env.SENTRY_ORG,
+    project: process.env.SENTRY_PROJECT,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    widenClientFileUpload: true,
+    silent: !process.env.CI,
+    telemetry: false,
+};
+
+const nextConfig = withBundleAnalyzer(
     withPWA({
         output: "export",
         images: {
@@ -53,3 +65,5 @@ export default withBundleAnalyzer(
         },
     }),
 );
+
+export default withSentryConfig(nextConfig, sentryConfig);
