@@ -15,7 +15,7 @@
 import type { Metadata } from "next";
 import type React from "react";
 
-import { Paragraph, Section } from "@/components/content";
+import { Link, Paragraph, Section } from "@/components/content";
 
 export const metadata: Metadata = {
     title: "Games and Apps",
@@ -29,6 +29,13 @@ const GamesAndApps = (): React.ReactElement => (
             <Paragraph>
                 We are working on our first games and apps. They are still in
                 development, and we will share them here when they are ready.
+            </Paragraph>
+            <Paragraph>
+                Want to ask about them?{" "}
+                <Link href="/contact" className="underline">
+                    Contact us
+                </Link>
+                .
             </Paragraph>
         </Section>
     </>

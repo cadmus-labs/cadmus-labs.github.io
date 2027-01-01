@@ -25,6 +25,14 @@ export const Routes: Record<string, Route> = {
         name: "Games and Apps",
         path: "/games-and-apps",
     },
+    "/about": {
+        name: "About",
+        path: "/about",
+    },
+    "/contact": {
+        name: "Contact and Support",
+        path: "/contact",
+    },
 };
 
 export const getRoutePaths = (routes: Record<string, Route>): string[] =>

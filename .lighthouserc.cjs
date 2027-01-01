@@ -12,7 +12,7 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-const PATHS = ["/", "/games-and-apps"];
+const PATHS = ["/", "/games-and-apps", "/about", "/contact"];
 
 let LIVE_SITE_ASSERTIONS = {};
 if (process.env["VALIDATING_LIVE_SITE"] === "true") {

@@ -23,6 +23,21 @@ describe("pages", () => {
         );
     });
 
+    it("lets visitors reach each page from the menu", () => {
+        const pages = [
+            { link: "Games and Apps", path: "/games-and-apps" },
+            { link: "About", path: "/about" },
+            { link: "Contact", path: "/contact" },
+        ];
+        cy.visit("/");
+        for (const { link, path } of pages) {
+            cy.findByRole("navigation", { name: "Main" })
+                .findByRole("link", { name: link })
+                .click();
+            cy.location("pathname").should("eq", path);
+        }
+    });
+
     it("loads the image on the home page", () => {
         cy.visit("/");
         cy.get("main img:visible")

@@ -204,13 +204,23 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                     <React.StrictMode>
                         <WebVitals />
                         <div className="mx-auto max-w-300 px-4 pb-2.5 sm:px-6">
-                            <header className="flex h-14 items-center sm:h-16">
+                            <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 sm:min-h-16">
                                 <Link
                                     href="/"
                                     className="text-2xl tracking-normal"
                                 >
                                     {FULL_NAME}
                                 </Link>
+                                <nav
+                                    aria-label="Main"
+                                    className="flex flex-wrap gap-x-4 gap-y-1"
+                                >
+                                    <Link href="/games-and-apps">
+                                        Games and Apps
+                                    </Link>
+                                    <Link href="/about">About</Link>
+                                    <Link href="/contact">Contact</Link>
+                                </nav>
                             </header>
                             <RouterBreadcrumbs />
                             <main>{children}</main>
