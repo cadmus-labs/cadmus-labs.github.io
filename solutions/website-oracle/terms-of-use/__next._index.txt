@@ -1,0 +1,32 @@
+1:"LoadingBoundaryProvider"
+2:I[7686,[],"$1"]
+3:"static/chunks/290-05876e66944a1aa7.js"
+4:"static/chunks/app/solutions/website-oracle/loading-225e3796778012dd.js"
+5:I[6898,["290","$3","999","$4"],"default"]
+6:"$Sreact.fragment"
+7:"static/chunks/815-689567d91fe92bec.js"
+8:"static/chunks/621-60969c64a6d9ad15.js"
+9:"static/chunks/372-426dd4817db49917.js"
+a:"static/chunks/app/layout-7e01738d5a316866.js"
+b:I[3146,["290","$3","815","$7","621","$8","372","$9","177","$a"],""]
+d:I[9733,["290","$3","815","$7","621","$8","372","$9","177","$a"],"ThemeProvider"]
+e:"$Sreact.strict_mode"
+f:I[5802,["290","$3","815","$7","621","$8","372","$9","177","$a"],"default"]
+10:"static/chunks/app/solutions/website-oracle/terms-of-use/page-d713af461649d812.js"
+11:I[9883,["815","$7","84","$10"],""]
+12:I[3943,["290","$3","815","$7","621","$8","372","$9","177","$a"],"default"]
+13:I[7686,[],""]
+14:"static/chunks/app/error-053ad67649921b8e.js"
+15:I[530,["290","$3","621","$8","39","$14"],"default"]
+16:I[860,[],""]
+:HL["/_next/static/css/f98d1b31a291defb.css","style"]
+c:["$","iframe",null,{"src":"https://www.googletagmanager.com/ns.html?id=GTM-TKB9RHTQ","height":"0","width":"0","style":{"display":"none","visibility":"hidden"}}]
+1a:X
+0:{"t":{"t":{"s":"","h":28,"d":{"r":["$","$L2",null,{"loading":[["$","div","l",{"className":"flex h-screen justify-center pt-[25%]","children":["$","$L5",null,{"icon":{"name":"loader-circle","size":24,"node":[["path",{"d":"M21 12a9 9 0 1 1-6.219-8.56","key":"13zald"}]],"aliases":["loader-2"]},"className":"animate-spin size-10 text-primary","data-slot":"spinner","role":"status","aria-label":"Loading","data-testid":"route-segment-loading-spinner"}]}],[],null],"children":["$","$6","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/f98d1b31a291defb.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"__variable_66637b","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"charSet":"UTF-8"}],["$","meta",null,{"httpEquiv":"X-DNS-Prefetch-Control","content":"on"}],["$","meta",null,{"httpEquiv":"Strict-Transport-Security","content":"max-age=63072000; includeSubDomains; preload"}],["$","meta",null,{"httpEquiv":"X-XSS-Protection","content":"1; mode=block"}],["$","meta",null,{"httpEquiv":"Permissions-Policy","content":""}],["$","meta",null,{"httpEquiv":"X-Content-Type-Options","content":"nosniff"}],["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'none'; manifest-src 'self'; img-src 'self' data: https://www.google.lk https://www.googletagmanager.com https://*.google-analytics.com; style-src 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' https://www.googletagmanager.com http://www.googletagmanager.com 'unsafe-inline'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://o4512693202976768.ingest.us.sentry.io"}],["$","$Lb",null,{"id":"json-for-linking-data","type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@type\":\"Company\",\"image\":{\"height\":\"1960\",\"width\":\"1960\",\"url\":\"https://cadmus-labs.github.io/assets/logo.png\",\"@type\":\"imageObject\"},\"url\":\"https://cadmus-labs.github.io\",\"sameAs\":[\"https://github.com/cadmus-labs\"],\"description\":\"Cadmus Labs - Innovative software solutions for businesses and individuals. Explore our offerings and drive your digital transformation.\",\"name\":\"Cadmus Labs\",\"@context\":\"https://schema.org\"}"}}],["$","$Lb",null,{"id":"google-tag-manager","dangerouslySetInnerHTML":{"__html":"\n                        window.dataLayer = window.dataLayer || [];\n                        function gtag() {\n                            dataLayer.push(arguments);\n                        }\n                        dataLayer.push({\n                            \"gtm.start\": Date.now(),\n                            event: \"gtm.js\",\n                        });\n                    "}}],["$","$Lb",null,{"src":"https://www.googletagmanager.com/gtm.js?id=GTM-TKB9RHTQ"}]]}],["$","body",null,{"children":[["$","noscript",null,{"children":"$c"}],["$","$Ld",null,{"attribute":"class","defaultTheme":"system","enableSystem":true,"children":["$","$e",null,{"children":[["$","$Lf",null,{}],["$","div",null,{"className":"mx-auto max-w-300 px-4 pb-2.5 sm:px-6","children":[["$","header",null,{"className":"flex h-14 items-center sm:h-16","children":["$","$L11",null,{"className":"text-link focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring text-2xl tracking-normal","href":"/","children":["Cadmus Labs",false]}]}],["$","$L12",null,{}],["$","main",null,{"children":["$","$L13",null,{"parallelRouterKey":"children","error":"$15","errorStyles":[],"errorScripts":null,"template":["$","$L16",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],"$L17","$L18"]}]}]],[]]}]}]]}]]}]}]]}]]}]]}]}],"p":"$@19","v":null,"s":"$1a"}}},"a":"$@1b","u":"$@1c","b":"zmOvxy6ooJNckgUvSghjn"}
+17:["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}]
+18:["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]
+1a:300
+1c:true
+1a:C
+1b:0
+19:"$undefined"

@@ -1,0 +1,7 @@
+:HL["/_next/static/media/1e41be92c43b3255-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/f98d1b31a291defb.css","style"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":"terms-of-use","h":96,"c":"$Q4"}]]
+2:[["children",{"s":"website-oracle","h":100,"c":"$Q3"}]]
+1:[["children",{"s":"solutions","h":72,"c":"$Q2"}]]
+0:{"b":"zmOvxy6ooJNckgUvSghjn","t":{"t":{"s":"","h":28,"c":"$Q1"}}}
