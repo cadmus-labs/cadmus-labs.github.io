@@ -19,7 +19,7 @@ interface ParagraphProps {
 }
 
 const Paragraph = ({ children }: ParagraphProps): React.ReactElement => (
-    <p className="pt-4 text-justify">{children}</p>
+    <p className="pt-4 sm:text-justify">{children}</p>
 );
 
 export default Paragraph;

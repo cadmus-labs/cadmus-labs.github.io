@@ -20,4 +20,13 @@ describe("Paragraph", () => {
 
         cy.contains("p", "Test Paragraph").should("be.visible");
     });
+
+    it("justifies text only on wide screens", () => {
+        cy.viewport(1280, 768);
+        cy.mount(<Paragraph>Test Paragraph</Paragraph>);
+        cy.get("p").should("have.css", "text-align", "justify");
+
+        cy.viewport(320, 768);
+        cy.get("p").should("have.css", "text-align", "start");
+    });
 });
