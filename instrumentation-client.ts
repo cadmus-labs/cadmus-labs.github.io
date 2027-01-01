@@ -20,6 +20,9 @@ Sentry.init({
     enabled: process.env.NODE_ENV === "production" && Boolean(dsn),
     ...(dsn && { dsn }),
     tracesSampleRate: 0.1,
+
+    // The privacy policy says that IP addresses are not recorded.
+    dataCollection: { userInfo: false },
 });
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

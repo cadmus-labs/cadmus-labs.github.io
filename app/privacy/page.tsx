@@ -1,0 +1,128 @@
+/*
+ * Cadmus Labs - All Rights Reserved
+ *
+ * This source code and its associated files are the
+ * confidential and proprietary information of Cadmus Labs.
+ * Unauthorized reproduction, distribution, or disclosure
+ * in any form, in whole or in part, is strictly prohibited
+ * except as explicitly provided under a separate license
+ * agreement with Cadmus Labs.
+ *
+ * Website: https://cadmus-labs.github.io
+ *
+ * © 2027 Cadmus Labs. All rights reserved.
+ */
+import type { Metadata } from "next";
+import type React from "react";
+
+import {
+    Link,
+    List,
+    Paragraph,
+    Section,
+    SectionHeading,
+} from "@/components/content";
+import { CONTACT_EMAIL } from "@/constants/metadata";
+
+export const metadata: Metadata = {
+    title: "Privacy Policy",
+    description: "What the Cadmus Labs website collects, and why.",
+};
+
+const PrivacyPolicy = (): React.ReactElement => (
+    <>
+        <h1 className="text-2xl tracking-normal">Privacy Policy</h1>
+        <Section>
+            <Paragraph>
+                This policy covers this website. Each game or app we release
+                will have its own.
+            </Paragraph>
+            <SectionHeading>Who we are</SectionHeading>
+            <Paragraph>
+                Cadmus Labs is the trading name of Nadun De Silva, an individual
+                based in New Zealand. Contact:{" "}
+                <Link
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="wrap-anywhere underline"
+                >
+                    {CONTACT_EMAIL}
+                </Link>
+                .
+            </Paragraph>
+            <SectionHeading>What is collected, and why</SectionHeading>
+            <List component="ul">
+                <li>
+                    <strong>Usage statistics.</strong> Google Analytics, loaded
+                    through Google Tag Manager, records the pages you visit,
+                    your approximate location, your browser and device, and how
+                    fast pages load. It stores an identifier in cookies such as{" "}
+                    <code>_ga</code>. We use this to understand and improve the
+                    site. See{" "}
+                    <Link
+                        href="https://policies.google.com/technologies/partner-sites"
+                        target="_blank"
+                        className="underline"
+                    >
+                        How Google uses information from sites or apps that use
+                        our services
+                    </Link>
+                    .
+                </li>
+                <li>
+                    <strong>Error and performance reports.</strong> Sentry
+                    receives technical details when something goes wrong, and
+                    performance measurements from a sample of visits. They can
+                    include the page address, the page you came from, your
+                    browser, and messages logged by the site. We have set it not
+                    to record your IP address. We use this to find and fix
+                    problems.
+                </li>
+                <li>
+                    <strong>Hosting.</strong> GitHub hosts this site, and logs
+                    visitors&apos; IP addresses for security. See{" "}
+                    <Link
+                        href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                        target="_blank"
+                        className="underline"
+                    >
+                        GitHub&apos;s privacy statement
+                    </Link>
+                    .
+                </li>
+                <li>
+                    <strong>Emails.</strong> If you email us, we use your
+                    address and message to reply. Our email is provided by
+                    Google.
+                </li>
+            </List>
+            <SectionHeading>Where it goes</SectionHeading>
+            <Paragraph>
+                Google, Sentry and GitHub process this information for us and
+                may store it outside New Zealand. We do not sell it.
+            </Paragraph>
+            <SectionHeading>Your choices</SectionHeading>
+            <Paragraph>
+                Giving us information is voluntary. You can block cookies or
+                scripts in your browser, and the site will still work. Emailing
+                us is optional.
+            </Paragraph>
+            <SectionHeading>Your rights</SectionHeading>
+            <Paragraph>
+                You can ask for the personal information we hold about you, and
+                ask us to correct it, by emailing us. If you are unhappy with
+                our answer, you can complain to the{" "}
+                <Link
+                    href="https://www.privacy.org.nz/your-rights/making-a-complaint-to-the-privacy-commissioner/"
+                    target="_blank"
+                    className="underline"
+                >
+                    Office of the Privacy Commissioner
+                </Link>
+                .
+            </Paragraph>
+            <Paragraph>Last updated: 1 January 2027</Paragraph>
+        </Section>
+    </>
+);
+
+export default PrivacyPolicy;

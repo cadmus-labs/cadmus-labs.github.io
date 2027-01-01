@@ -224,6 +224,9 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                             </header>
                             <RouterBreadcrumbs />
                             <main>{children}</main>
+                            <footer className="clear-both pt-8 pb-4">
+                                <Link href="/privacy">Privacy Policy</Link>
+                            </footer>
                         </div>
                     </React.StrictMode>
                 </ThemeProvider>

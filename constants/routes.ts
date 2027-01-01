@@ -33,6 +33,10 @@ export const Routes: Record<string, Route> = {
         name: "Contact and Support",
         path: "/contact",
     },
+    "/privacy": {
+        name: "Privacy Policy",
+        path: "/privacy",
+    },
 };
 
 export const getRoutePaths = (routes: Record<string, Route>): string[] =>

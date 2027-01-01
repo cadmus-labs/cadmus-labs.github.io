@@ -12,6 +12,9 @@ to GitHub Pages from the `gh-pages` branch by
 server, so request-time features such as middleware, redirects and response
 headers do not work.
 
+Cadmus Labs is an independent studio, not a registered company. Never describe
+it as a company, and name its owner only in the privacy policy.
+
 ## Commands
 
 See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
@@ -49,6 +52,8 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
 - **Content security policy:** it is a `<meta>` tag built in
   `utils/common/csp.ts`. A new external host must be added there.
 - **Sentry:** it is off unless `NEXT_PUBLIC_SENTRY_DSN` is set at build time.
+- **Privacy policy:** `app/privacy/page.tsx` lists everything the site collects.
+  Update it, and its date, whenever analytics, Sentry or hosting changes.
 - **Unknown URLs:** `app/404/page.tsx` sends them to the home page.
 
 ## Tests

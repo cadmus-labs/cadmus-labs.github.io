@@ -36,6 +36,11 @@ describe("pages", () => {
                 .click();
             cy.location("pathname").should("eq", path);
         }
+
+        cy.findByRole("contentinfo")
+            .findByRole("link", { name: "Privacy Policy" })
+            .click();
+        cy.location("pathname").should("eq", "/privacy");
     });
 
     it("loads the image on the home page", () => {
