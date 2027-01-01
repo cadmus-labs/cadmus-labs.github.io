@@ -36,7 +36,7 @@ const GOOGLE_SITE_VERIFICATION = "M8dg6gzVYU0noXFvsPOqknm_WjREFeNE212YeUk0g30";
 const YANDEX_VERIFICATION = "e69c5a3df2c9a0e8";
 
 export const metadata: Metadata = {
-    title: FULL_NAME,
+    title: { default: FULL_NAME, template: `%s | ${FULL_NAME}` },
     description: MAIN_DESCRIPTION,
     metadataBase: new URL(WEBSITE_PUBLIC_URL),
     applicationName: FULL_NAME,
@@ -44,11 +44,12 @@ export const metadata: Metadata = {
     creator: FULL_NAME,
     publisher: FULL_NAME,
     generator: "Next.js",
-    keywords: ["Cadmus Labs", "APIs", "Software Solutions"],
+    keywords: ["Cadmus Labs", "games", "apps"],
     referrer: "origin",
     robots: `${WEBSITE_PUBLIC_URL}/robots.txt`,
     alternates: {
-        canonical: WEBSITE_PUBLIC_URL,
+        // Resolved against the path of each page.
+        canonical: "./",
     },
     icons: {
         icon: `${WEBSITE_PUBLIC_URL}/icon-maskable-x512.png`,
@@ -58,10 +59,7 @@ export const metadata: Metadata = {
     manifest: `${WEBSITE_PUBLIC_URL}/manifest.webmanifest`,
     openGraph: {
         type: "website",
-        title: FULL_NAME,
-        description: MAIN_DESCRIPTION,
         emails: CONTACT_EMAIL,
-        url: WEBSITE_PUBLIC_URL,
         siteName: FULL_NAME,
         locale: "en_US",
         images: {
@@ -148,7 +146,7 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify({
-                            "@type": "Company",
+                            "@type": "Organization",
                             "image": {
                                 "height": "1960",
                                 "width": "1960",

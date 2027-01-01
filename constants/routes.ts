@@ -21,15 +21,9 @@ export interface Route {
 }
 
 export const Routes: Record<string, Route> = {
-    "/solutions": {
-        name: "Solutions",
-        path: "/solutions",
-        subRoutes: {
-            "/solutions/website-oracle": {
-                name: "Website Oracle",
-                path: "/solutions/website-oracle",
-            },
-        },
+    "/games-and-apps": {
+        name: "Games and Apps",
+        path: "/games-and-apps",
     },
 };
 

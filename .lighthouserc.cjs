@@ -12,12 +12,7 @@
  *
  * © 2023 Cadmus Labs. All rights reserved.
  */
-const PATHS = [
-    "/",
-    "/solutions",
-    "/solutions/website-oracle",
-    "/solutions/website-oracle/terms-of-use",
-];
+const PATHS = ["/", "/games-and-apps"];
 
 let LIVE_SITE_ASSERTIONS = {};
 if (process.env["VALIDATING_LIVE_SITE"] === "true") {

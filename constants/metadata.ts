@@ -14,7 +14,7 @@
  */
 export const FULL_NAME = "Cadmus Labs";
 export const CONTACT_EMAIL = "cadmuslabsinnovations@gmail.com";
-export const MAIN_DESCRIPTION = `${FULL_NAME} - Innovative software solutions for businesses and individuals. Explore our offerings and drive your digital transformation.`;
+export const MAIN_DESCRIPTION = `${FULL_NAME} is an independent studio making games and apps.`;
 
 export const WEBSITE_DOMAIN = "cadmus-labs.github.io";
 

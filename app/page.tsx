@@ -17,6 +17,7 @@ import type React from "react";
 
 import empowerWithSolutionsImage from "@/assets/empower-with-solutions.svg";
 import { Link } from "@/components/content";
+import { MAIN_DESCRIPTION } from "@/constants/metadata";
 import { cn } from "@/shadcn/lib/cn";
 import { buttonVariants } from "@/shadcn/ui";
 
@@ -28,20 +29,20 @@ const Home = (): React.ReactElement => (
                 fill
                 preload
                 fetchPriority="high"
-                alt="Empower with Solutions"
+                alt="A person standing next to a large page layout"
                 className="object-contain"
             />
         </div>
         <div className="flex flex-col items-start justify-center gap-8 p-4">
-            <p>Empowering You through Intelligent Software Solutions</p>
+            <h1>{MAIN_DESCRIPTION}</h1>
             <Link
-                href="/solutions"
+                href="/games-and-apps"
                 className={cn(
                     buttonVariants({ size: "lg" }),
                     "px-4 tracking-[0.0286em] uppercase shadow-md",
                 )}
             >
-                View Solutions
+                See what we&apos;re making
             </Link>
         </div>
     </div>

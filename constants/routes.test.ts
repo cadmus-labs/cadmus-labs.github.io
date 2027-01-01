@@ -14,11 +14,23 @@
  */
 import { expect, it } from "@jest/globals";
 
-import { getRoutePaths, Routes } from "@/constants/routes";
+import { getRoutePaths, type Route } from "@/constants/routes";
 
 it("collects the paths of nested routes, parents first", () => {
-    expect(getRoutePaths(Routes)).toEqual([
-        "/solutions",
-        "/solutions/website-oracle",
+    const routes = {
+        "/parent": {
+            name: "Parent",
+            path: "/parent",
+            subRoutes: {
+                "/parent/child": { name: "Child", path: "/parent/child" },
+            },
+        },
+        "/sibling": { name: "Sibling", path: "/sibling" },
+    } as Record<string, Route>;
+
+    expect(getRoutePaths(routes)).toEqual([
+        "/parent",
+        "/parent/child",
+        "/sibling",
     ]);
 });

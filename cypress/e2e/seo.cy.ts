@@ -32,6 +32,15 @@ describe("search engine files", () => {
         }
     });
 
+    it("gives each page its own canonical URL", () => {
+        for (const path of ["/", ...getRoutePaths(Routes)]) {
+            cy.visit(path);
+            cy.get("link[rel='canonical']")
+                .should("have.prop", "href")
+                .and("eq", new URL(path, WEBSITE_PUBLIC_URL).href);
+        }
+    });
+
     it("points crawlers to the sitemap", () => {
         cy.request("/robots.txt")
             .its("body")

@@ -14,18 +14,8 @@
  */
 import type { StaticImageData } from "next/image";
 
-import websiteOracleLogoImage from "@/assets/website-oracle-logo.jpg";
-
 export interface LogoAsset {
     srcLight: StaticImageData;
     srcDark: StaticImageData;
     alt: string;
 }
-
-export const Logos = {
-    websiteOracle: {
-        srcLight: websiteOracleLogoImage,
-        srcDark: websiteOracleLogoImage,
-        alt: "Website Oracle",
-    },
-} satisfies Record<string, LogoAsset>;

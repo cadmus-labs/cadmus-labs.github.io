@@ -14,16 +14,7 @@
  */
 import type { StaticImageData } from "next/image";
 
-import analyzePhotoImage from "@/assets/analyze-photo.svg";
-
 export interface ImageAsset {
     src: StaticImageData;
     alt: string;
 }
-
-export const Photos = {
-    AnalyzePhoto: {
-        src: analyzePhotoImage,
-        alt: "Analyze Photo",
-    },
-} satisfies Record<string, ImageAsset>;

@@ -36,8 +36,8 @@ export default defineConfig({
         ) {
             runCoverageTask(on, config);
 
-            // Extends Cypress's own default e2e bundler with an asset rule,
-            // needed to parse the image imports in constants/logos.ts.
+            // Extends Cypress's own default e2e bundler with an asset rule, so
+            // that specs can import modules that import images.
             // getFullWebpackOptions() builds a fresh options object each
             // call - unlike `.defaultOptions`, a shared singleton this
             // package's own TypeScript wiring also mutates.

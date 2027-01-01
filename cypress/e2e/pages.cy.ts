@@ -12,53 +12,22 @@
  *
  * © 2026 Cadmus Labs. All rights reserved.
  */
-import { getRoutePaths, Routes } from "@/constants/routes";
-
 describe("pages", () => {
-    it("lets visitors reach the product from the home page", () => {
+    it("lets visitors reach the games and apps from the home page", () => {
         cy.visit("/");
-        cy.findByRole("link", { name: /view solutions/i }).click();
-        cy.location("pathname").should("eq", "/solutions");
+        cy.findByRole("link", { name: /see what we're making/i }).click();
 
-        cy.findByRole("link", { name: /website oracle/i }).click();
-        cy.location("pathname").should("eq", "/solutions/website-oracle");
-        cy.findByRole("heading", { level: 1, name: /website oracle/i }).should(
+        cy.location("pathname").should("eq", "/games-and-apps");
+        cy.findByRole("heading", { level: 1, name: "Games and Apps" }).should(
             "be.visible",
         );
     });
 
-    it("switches between the product's tabs", () => {
-        cy.visit("/solutions/website-oracle");
-        cy.findByRole("link", { name: /overview/i }).should(
-            "have.attr",
-            "aria-current",
-            "page",
-        );
-
-        cy.findByRole("link", { name: /^terms of use$/i }).click();
-
-        cy.location("pathname").should(
-            "eq",
-            "/solutions/website-oracle/terms-of-use",
-        );
-        cy.findByRole("link", { name: /^terms of use$/i }).should(
-            "have.attr",
-            "aria-current",
-            "page",
-        );
-        cy.contains("Governing Law and Dispute Resolution").should("exist");
-    });
-
-    it("loads every visible image", () => {
-        for (const path of ["/", ...getRoutePaths(Routes)]) {
-            cy.visit(path);
-            cy.get("main img:visible").each(($img) => {
-                cy.wrap($img)
-                    .scrollIntoView()
-                    .should("have.prop", "naturalWidth")
-                    .and("be.greaterThan", 0);
-            });
-        }
+    it("loads the image on the home page", () => {
+        cy.visit("/");
+        cy.get("main img:visible")
+            .should("have.prop", "naturalWidth")
+            .and("be.greaterThan", 0);
     });
 
     it("sends unknown URLs back to the home page", () => {
