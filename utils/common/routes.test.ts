@@ -14,7 +14,8 @@
  */
 import { expect, it } from "@jest/globals";
 
-import { getRoutePaths, type Route } from "@/constants/routes";
+import type { Route } from "@/constants/routes";
+import { getRoutePaths } from "@/utils/common/routes";
 
 it("collects the paths of nested routes, parents first", () => {
     const routes = {

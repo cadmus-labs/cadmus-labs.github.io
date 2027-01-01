@@ -18,7 +18,7 @@ import type { Route as NextRoute } from "next";
 import React from "react";
 
 import { Link } from "@/components/content";
-import { Routes, type Route } from "@/constants/routes";
+import type { Route } from "@/constants/routes";
 import { useRoutePathname } from "@/hooks/useRoutePathname";
 import {
     Breadcrumb,
@@ -28,13 +28,14 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from "@/shadcn/ui";
+import ContentContainer from "./ContentContainer";
 
 interface RouterBreadcrumbsProps {
-    topLevelRoutes?: Record<string, Route>;
+    topLevelRoutes: Record<string, Route>;
 }
 
 const RouterBreadcrumbs = ({
-    topLevelRoutes = Routes,
+    topLevelRoutes,
 }: RouterBreadcrumbsProps): React.ReactElement => {
     const pathnames = (useRoutePathname() ?? "").split("/").filter(Boolean);
 
@@ -57,26 +58,30 @@ const RouterBreadcrumbs = ({
     }
 
     return (
-        <Breadcrumb className="my-6">
-            <BreadcrumbList className="gap-2 text-base">
-                {breadcrumbs.map(({ name, path }, index) => (
-                    <React.Fragment key={name}>
-                        {index > 0 && (
-                            <BreadcrumbSeparator className="[&>svg]:size-6" />
-                        )}
-                        <BreadcrumbItem>
-                            {path === undefined ? (
-                                <BreadcrumbPage>{name}</BreadcrumbPage>
-                            ) : (
-                                <BreadcrumbLink render={<Link href={path} />}>
-                                    {name}
-                                </BreadcrumbLink>
+        <ContentContainer>
+            <Breadcrumb className="my-6">
+                <BreadcrumbList className="gap-2 text-base">
+                    {breadcrumbs.map(({ name, path }, index) => (
+                        <React.Fragment key={name}>
+                            {index > 0 && (
+                                <BreadcrumbSeparator className="[&>svg]:size-6" />
                             )}
-                        </BreadcrumbItem>
-                    </React.Fragment>
-                ))}
-            </BreadcrumbList>
-        </Breadcrumb>
+                            <BreadcrumbItem>
+                                {path === undefined ? (
+                                    <BreadcrumbPage>{name}</BreadcrumbPage>
+                                ) : (
+                                    <BreadcrumbLink
+                                        render={<Link href={path} />}
+                                    >
+                                        {name}
+                                    </BreadcrumbLink>
+                                )}
+                            </BreadcrumbItem>
+                        </React.Fragment>
+                    ))}
+                </BreadcrumbList>
+            </Breadcrumb>
+        </ContentContainer>
     );
 };
 

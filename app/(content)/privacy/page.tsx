@@ -18,26 +18,31 @@ import type React from "react";
 import {
     Link,
     List,
+    ListItem,
     Paragraph,
     Section,
     SectionHeading,
+    Title,
 } from "@/components/content";
 import { CONTACT_EMAIL } from "@/constants/metadata";
+import { WebsiteHome } from "@/constants/routes";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy",
+    title: WebsiteHome.subRoutes["/privacy"].name,
     description: "What the Cadmus Labs website collects, and why.",
 };
 
 const PrivacyPolicy = (): React.ReactElement => (
     <>
-        <h1 className="text-2xl tracking-normal">Privacy Policy</h1>
+        <Title>{WebsiteHome.subRoutes["/privacy"].name}</Title>
         <Section>
             <Paragraph>
                 This policy covers this website. Each game or app we release
                 will have its own.
             </Paragraph>
-            <SectionHeading>Who we are</SectionHeading>
+        </Section>
+        <Section labelledById="who-we-are">
+            <SectionHeading id="who-we-are">Who we are</SectionHeading>
             <Paragraph>
                 Cadmus Labs is the trading name of Nadun De Silva, an individual
                 based in New Zealand. Contact:{" "}
@@ -49,9 +54,13 @@ const PrivacyPolicy = (): React.ReactElement => (
                 </Link>
                 .
             </Paragraph>
-            <SectionHeading>What is collected, and why</SectionHeading>
+        </Section>
+        <Section labelledById="what-is-collected-and-why">
+            <SectionHeading id="what-is-collected-and-why">
+                What is collected, and why
+            </SectionHeading>
             <List component="ul">
-                <li>
+                <ListItem>
                     <strong>Usage statistics.</strong> Google Analytics, loaded
                     through Google Tag Manager, records the pages you visit,
                     your approximate location, your browser and device, and how
@@ -67,8 +76,8 @@ const PrivacyPolicy = (): React.ReactElement => (
                         our services
                     </Link>
                     .
-                </li>
-                <li>
+                </ListItem>
+                <ListItem>
                     <strong>Error and performance reports.</strong> Sentry
                     receives technical details when something goes wrong, and
                     performance measurements from a sample of visits. They can
@@ -76,8 +85,8 @@ const PrivacyPolicy = (): React.ReactElement => (
                     browser, and messages logged by the site. We have set it not
                     to record your IP address. We use this to find and fix
                     problems.
-                </li>
-                <li>
+                </ListItem>
+                <ListItem>
                     <strong>Hosting.</strong> GitHub hosts this site, and logs
                     visitors&apos; IP addresses for security. See{" "}
                     <Link
@@ -88,25 +97,31 @@ const PrivacyPolicy = (): React.ReactElement => (
                         GitHub&apos;s privacy statement
                     </Link>
                     .
-                </li>
-                <li>
+                </ListItem>
+                <ListItem>
                     <strong>Emails.</strong> If you email us, we use your
                     address and message to reply. Our email is provided by
                     Google.
-                </li>
+                </ListItem>
             </List>
-            <SectionHeading>Where it goes</SectionHeading>
+        </Section>
+        <Section labelledById="where-it-goes">
+            <SectionHeading id="where-it-goes">Where it goes</SectionHeading>
             <Paragraph>
                 Google, Sentry and GitHub process this information for us and
                 may store it outside New Zealand. We do not sell it.
             </Paragraph>
-            <SectionHeading>Your choices</SectionHeading>
+        </Section>
+        <Section labelledById="your-choices">
+            <SectionHeading id="your-choices">Your choices</SectionHeading>
             <Paragraph>
                 Giving us information is voluntary. You can block cookies or
                 scripts in your browser, and the site will still work. Emailing
                 us is optional.
             </Paragraph>
-            <SectionHeading>Your rights</SectionHeading>
+        </Section>
+        <Section labelledById="your-rights">
+            <SectionHeading id="your-rights">Your rights</SectionHeading>
             <Paragraph>
                 You can ask for the personal information we hold about you, and
                 ask us to correct it, by emailing us. If you are unhappy with

@@ -15,12 +15,13 @@
 import type { MetadataRoute } from "next";
 
 import { WEBSITE_PUBLIC_URL } from "@/constants/metadata";
-import { getRoutePaths, Routes } from "@/constants/routes";
+import { WebsiteHome } from "@/constants/routes";
+import { getRoutePaths } from "@/utils/common/routes";
 
 const time = new Date();
 
 const sitemap = (): MetadataRoute.Sitemap =>
-    ["/", ...getRoutePaths(Routes)].map((path) => ({
+    ["/", ...getRoutePaths(WebsiteHome.subRoutes)].map((path) => ({
         url: `${WEBSITE_PUBLIC_URL}${path}`,
         lastModified: time,
         changeFrequency: "daily",

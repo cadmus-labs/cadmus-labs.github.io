@@ -27,12 +27,18 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
 
 ## Structure
 
-- `app/`: routes. Each page exports its own `metadata`.
+- `app/`: routes. The home page is in `(home)/` and the other pages are in
+  `(content)/`. Each page exports its own `metadata`, with the title taken from
+  `constants/routes.ts`. `layout.tsx` holds the metadata, scripts, providers and
+  breadcrumbs. `(content)/layout.tsx` sets the width of the content pages.
 - `components/content/`: the elements pages are written with. Use these instead
-  of raw HTML elements where one exists.
+  of raw HTML elements where one exists. `Title` is the only `h1` on a page.
+- `components/layout/`: the header, menu, breadcrumbs and footer.
+  `ContentContainer` sets the page width; anything outside `(content)/` must use
+  it itself.
 - `shadcn/`: output of the shadcn CLI.
-- `constants/routes.ts`: the pages in the breadcrumbs, the sitemap and the E2E
-  tests. Add new pages here.
+- `constants/routes.ts`: the pages in the menu, the footer, the breadcrumbs, the
+  sitemap and the E2E tests. Add new pages here.
 - `assets/`: images that code imports. `public/assets/` holds only files that
   need a fixed URL, such as the logo in the structured data.
 
@@ -52,14 +58,16 @@ See the [README](./README.md). Before finishing a change, run `pnpm run lint`,
 - **Content security policy:** it is a `<meta>` tag built in
   `utils/common/csp.ts`. A new external host must be added there.
 - **Sentry:** it is off unless `NEXT_PUBLIC_SENTRY_DSN` is set at build time.
-- **Privacy policy:** `app/privacy/page.tsx` lists everything the site collects.
-  Update it, and its date, whenever analytics, Sentry or hosting changes.
+- **Privacy policy:** `app/(content)/privacy/page.tsx` lists everything the site
+  collects. Update it, and its date, whenever analytics, Sentry or hosting
+  changes.
 - **Unknown URLs:** `app/404/page.tsx` sends them to the home page.
 
 ## Tests
 
 - Jest (`*.test.ts`, next to the code) is for logic without a DOM.
-- Cypress component specs are in `cypress/component/`, and E2E specs are in
+- Cypress component specs are in `cypress/component/`, which mirrors the source
+  tree with one spec per component. E2E specs are in
   `cypress/e2e/`. A console error fails a spec; see
   `cypress/support/console-guard.ts`.
 - The E2E specs need the built site on port 3001, not `pnpm run dev`: the sitemap

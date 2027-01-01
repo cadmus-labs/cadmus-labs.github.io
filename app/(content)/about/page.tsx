@@ -15,17 +15,18 @@
 import type { Metadata } from "next";
 import type React from "react";
 
-import { Paragraph, Section } from "@/components/content";
+import { Paragraph, Section, Title } from "@/components/content";
 import { MAIN_DESCRIPTION } from "@/constants/metadata";
+import { WebsiteHome } from "@/constants/routes";
 
 export const metadata: Metadata = {
-    title: "About",
+    title: WebsiteHome.subRoutes["/about"].name,
     description: "What Cadmus Labs is, and what it makes.",
 };
 
 const About = (): React.ReactElement => (
     <>
-        <h1 className="text-2xl tracking-normal">About</h1>
+        <Title>{WebsiteHome.subRoutes["/about"].name}</Title>
         <Section>
             <Paragraph>{MAIN_DESCRIPTION}</Paragraph>
             <Paragraph>

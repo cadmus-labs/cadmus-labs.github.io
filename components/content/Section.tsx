@@ -14,13 +14,18 @@
  */
 import type React from "react";
 
-import { cn } from "@/shadcn/lib/cn";
+interface SectionProps {
+    children: React.ReactNode;
+    labelledById?: string;
+}
 
 const Section = ({
-    className,
-    ...props
-}: React.ComponentProps<"div">): React.ReactElement => (
-    <div className={cn("clear-both pt-1.25", className)} {...props} />
+    children,
+    labelledById,
+}: SectionProps): React.ReactElement => (
+    <section aria-labelledby={labelledById} className="clear-both pt-1.25">
+        {children}
+    </section>
 );
 
 export default Section;

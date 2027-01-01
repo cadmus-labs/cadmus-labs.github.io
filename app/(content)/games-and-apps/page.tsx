@@ -15,16 +15,17 @@
 import type { Metadata } from "next";
 import type React from "react";
 
-import { Link, Paragraph, Section } from "@/components/content";
+import { Link, Paragraph, Section, Title } from "@/components/content";
+import { WebsiteHome } from "@/constants/routes";
 
 export const metadata: Metadata = {
-    title: "Games and Apps",
+    title: WebsiteHome.subRoutes["/games-and-apps"].name,
     description: "The games and apps in development at Cadmus Labs.",
 };
 
 const GamesAndApps = (): React.ReactElement => (
     <>
-        <h1 className="text-2xl tracking-normal">Games and Apps</h1>
+        <Title>{WebsiteHome.subRoutes["/games-and-apps"].name}</Title>
         <Section>
             <Paragraph>
                 We are working on our first games and apps. They are still in

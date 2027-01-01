@@ -14,7 +14,7 @@
  */
 import { PathnameContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 
-import RouterBreadcrumbs from "@/components/RouterBreadcrumbs";
+import RouterBreadcrumbs from "@/components/layout/RouterBreadcrumbs";
 import type { Route } from "@/constants/routes";
 
 const testRoutes = {

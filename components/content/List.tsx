@@ -16,6 +16,14 @@ import type React from "react";
 
 import { cn } from "@/shadcn/lib/cn";
 
+interface ListItemProps {
+    children: React.ReactNode;
+}
+
+export const ListItem = ({ children }: ListItemProps): React.ReactElement => (
+    <li>{children}</li>
+);
+
 interface ListProps {
     component: "ul" | "ol";
     className?: string;

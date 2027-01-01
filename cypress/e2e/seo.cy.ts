@@ -13,7 +13,8 @@
  * © 2026 Cadmus Labs. All rights reserved.
  */
 import { WEBSITE_PUBLIC_URL } from "@/constants/metadata";
-import { getRoutePaths, Routes } from "@/constants/routes";
+import { WebsiteHome } from "@/constants/routes";
+import { getRoutePaths } from "@/utils/common/routes";
 
 describe("search engine files", () => {
     it("lists only existing pages in the sitemap", () => {
@@ -22,18 +23,18 @@ describe("search engine files", () => {
                 (match) => match[1],
             );
             expect(locations).to.have.members(
-                ["/", ...getRoutePaths(Routes)].map(
+                ["/", ...getRoutePaths(WebsiteHome.subRoutes)].map(
                     (path) => `${WEBSITE_PUBLIC_URL}${path}`,
                 ),
             );
         });
-        for (const path of getRoutePaths(Routes)) {
+        for (const path of getRoutePaths(WebsiteHome.subRoutes)) {
             cy.request(path).its("status").should("eq", 200);
         }
     });
 
     it("gives each page its own canonical URL", () => {
-        for (const path of ["/", ...getRoutePaths(Routes)]) {
+        for (const path of ["/", ...getRoutePaths(WebsiteHome.subRoutes)]) {
             cy.visit(path);
             cy.get("link[rel='canonical']")
                 .should("have.prop", "href")

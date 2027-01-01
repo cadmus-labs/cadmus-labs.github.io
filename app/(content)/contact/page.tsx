@@ -15,18 +15,26 @@
 import type { Metadata } from "next";
 import type React from "react";
 
-import { Link, List, Paragraph, Section } from "@/components/content";
+import {
+    Link,
+    List,
+    ListItem,
+    Paragraph,
+    Section,
+    Title,
+} from "@/components/content";
 import { CONTACT_EMAIL } from "@/constants/metadata";
+import { WebsiteHome } from "@/constants/routes";
 
 export const metadata: Metadata = {
-    title: "Contact and Support",
+    title: WebsiteHome.subRoutes["/contact"].name,
     description:
         "How to contact Cadmus Labs with questions, feedback or problems.",
 };
 
 const Contact = (): React.ReactElement => (
     <>
-        <h1 className="text-2xl tracking-normal">Contact and Support</h1>
+        <Title>{WebsiteHome.subRoutes["/contact"].name}</Title>
         <Section>
             <Paragraph>
                 For questions, feedback or help with anything we make, email{" "}
@@ -42,9 +50,13 @@ const Contact = (): React.ReactElement => (
                 If you are reporting a problem, please include:
             </Paragraph>
             <List component="ul">
-                <li>the name of the game or app</li>
-                <li>your device and its operating system version</li>
-                <li>what happened, and what you expected to happen</li>
+                <ListItem>the name of the game or app</ListItem>
+                <ListItem>
+                    your device and its operating system version
+                </ListItem>
+                <ListItem>
+                    what happened, and what you expected to happen
+                </ListItem>
             </List>
         </Section>
     </>

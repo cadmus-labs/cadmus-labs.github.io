@@ -17,30 +17,34 @@ import type { Route as NextRoute } from "next";
 export interface Route {
     name: string;
     path: NextRoute;
+    /** Shown in the menu instead of `name`. */
+    menuName?: string;
+    /** Linked from the footer instead of the menu. */
+    inFooter?: boolean;
     subRoutes?: Record<string, Route>;
 }
 
-export const Routes: Record<string, Route> = {
-    "/games-and-apps": {
-        name: "Games and Apps",
-        path: "/games-and-apps",
+export const WebsiteHome = {
+    name: "Home",
+    path: "/",
+    subRoutes: {
+        "/games-and-apps": {
+            name: "Games and Apps",
+            path: "/games-and-apps",
+        },
+        "/about": {
+            name: "About",
+            path: "/about",
+        },
+        "/contact": {
+            name: "Contact and Support",
+            path: "/contact",
+            menuName: "Contact",
+        },
+        "/privacy": {
+            name: "Privacy Policy",
+            path: "/privacy",
+            inFooter: true,
+        },
     },
-    "/about": {
-        name: "About",
-        path: "/about",
-    },
-    "/contact": {
-        name: "Contact and Support",
-        path: "/contact",
-    },
-    "/privacy": {
-        name: "Privacy Policy",
-        path: "/privacy",
-    },
-};
-
-export const getRoutePaths = (routes: Record<string, Route>): string[] =>
-    Object.values(routes).flatMap((route) => [
-        route.path,
-        ...getRoutePaths(route.subRoutes ?? {}),
-    ]);
+} satisfies Route;

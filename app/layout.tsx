@@ -19,9 +19,8 @@ import { ThemeProvider } from "next-themes";
 import Script from "next/script";
 import React from "react";
 
-import { Link } from "@/components/content";
-import RouterBreadcrumbs from "@/components/RouterBreadcrumbs";
-import defaultFont from "@/components/theme/fonts";
+import Layout, { RouterBreadcrumbs } from "@/components/layout";
+import { defaultFont } from "@/components/theme";
 import WebVitals from "@/components/WebVitals";
 import {
     CONTACT_EMAIL,
@@ -29,6 +28,7 @@ import {
     MAIN_DESCRIPTION,
     WEBSITE_PUBLIC_URL,
 } from "@/constants/metadata";
+import { WebsiteHome } from "@/constants/routes";
 import { createCspValues } from "@/utils/common/csp";
 
 const GTM_CONTAINER_ID = "GTM-TKB9RHTQ";
@@ -203,31 +203,12 @@ const RootLayout = ({ children }: RootLayoutProps): React.ReactElement => {
                 >
                     <React.StrictMode>
                         <WebVitals />
-                        <div className="mx-auto max-w-300 px-4 pb-2.5 sm:px-6">
-                            <header className="flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-2 sm:min-h-16">
-                                <Link
-                                    href="/"
-                                    className="text-2xl tracking-normal"
-                                >
-                                    {FULL_NAME}
-                                </Link>
-                                <nav
-                                    aria-label="Main"
-                                    className="flex flex-wrap gap-x-4 gap-y-1"
-                                >
-                                    <Link href="/games-and-apps">
-                                        Games and Apps
-                                    </Link>
-                                    <Link href="/about">About</Link>
-                                    <Link href="/contact">Contact</Link>
-                                </nav>
-                            </header>
-                            <RouterBreadcrumbs />
-                            <main>{children}</main>
-                            <footer className="clear-both pt-8 pb-4">
-                                <Link href="/privacy">Privacy Policy</Link>
-                            </footer>
-                        </div>
+                        <Layout topLevelRoutes={WebsiteHome.subRoutes}>
+                            <RouterBreadcrumbs
+                                topLevelRoutes={WebsiteHome.subRoutes}
+                            />
+                            {children}
+                        </Layout>
                     </React.StrictMode>
                 </ThemeProvider>
             </body>

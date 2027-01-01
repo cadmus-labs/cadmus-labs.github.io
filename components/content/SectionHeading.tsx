@@ -16,12 +16,17 @@ import type React from "react";
 
 interface SectionHeadingProps {
     children: React.ReactNode;
+    id?: string;
 }
 
 const SectionHeading = ({
     children,
+    id,
 }: SectionHeadingProps): React.ReactElement => (
-    <h2 className="pt-4 text-xl leading-8 font-medium tracking-[0.0075em]">
+    <h2
+        id={id}
+        className="pt-4 text-xl leading-8 font-medium tracking-[0.0075em]"
+    >
         {children}
     </h2>
 );
