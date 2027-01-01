@@ -1,0 +1,6 @@
+:HL["/_next/static/media/1e41be92c43b3255-s.p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/css/57da31d4b265b636.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"games-and-apps","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"(content)","h":64,"c":"$Q2"}]]
+0:{"b":"D8iPmMy8o0s8kKcqGGFcI","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
